@@ -1,0 +1,412 @@
+Inconsistencies of GA.nb: open problems and notes on design choices
+====================================================================
+
+Written by Claude. State of 2026-12-22, GA.nb saved on 2026-12-22 09:25
+(Mathematica 14.3). The file was rewritten on 2026-12-22: everything that
+is solved in GA.nb, all port checks and all records of re-evaluated
+notebooks were removed, and the remaining entries are sorted by subject.
+The removed text is in the git history of this file (last long version:
+commit eeaca2f1).
+
+Status: OPEN = a defect or an unfinished point
+        NOTE = not wrong as such: a surprising behaviour or a limitation
+        KEEP = design choice of the author (date of the decision)
+
+Notebook numbers of Examples_AI are those since 2026-12-21 (17 =
+MultivectorDerivativeOnManifolds, 18 = Integration, 19 = DiracOperator,
+20 = NoncommutativeField). Input numbers count the Input cells from the top.
+
+===========================================================================
+A. Waiting for the port: GA/GA_fix.nb of 2026-12-22 (copy of GA.nb of 09:25)
+===========================================================================
+Two yellow cells and the header; no result of a command changes
+(Tests/gaProductExpand.nb gives its 107 stored result cells with the copy).
+
+A1. [OPEN, solved in the copy] Public name gaProductPairExpand$ without
+    usage message. In gaProductExpand (5.9.4) the local variable of a With
+    is named gaProductPairExpand; the kernel renames it with a $ and the new
+    symbol is created in the public context. In the copy the variable is
+    pairExpandLocal (private).
+
+A2. [OPEN, solved in the copy] gaToCoordinateFreeForm has no usage message
+    after loading (?gaToCoordinateFreeForm shows nothing): the ClearAll in
+    front of the main function (15.7) names the command again and removes
+    the message defined at the top of the section. In the copy the name is
+    taken out of that ClearAll.
+
+===========================================================================
+B. Open problems
+===========================================================================
+
+B1. [OPEN] Memory jumps in the Log/Exp/Sin/Cos derivative units of
+    Examples_AI 15 and 16. Cells of the form lhs/rhs = Collect[...,
+    Factor[FullSimplify[ExpToTrig[Together[#]]]] &]: the kernel goes from
+    0.5 GB past 6 GB inside one step, at another input in each run (15:
+    843, 914, 915, 927, 932; 16: 371, 400, 441, 447, 453-455). The same with
+    GA.nb of 2026-12-04. Never evaluated (old outputs kept): 15 inputs 926,
+    927; 16 inputs 454, 455 (Sin/Cos example in Cl[1,3]); 15 input 928 shows
+    a 0 that comes from the previous example. Cause not found; it may be the
+    FullSimplify chain of the notebooks and not the package.
+
+B2. [OPEN] Results on charts are less simplified than they were with the
+    rule lists: Examples_AI/16 inputs 193-199 (r^8 Sin[th]^4 is returned as
+    r^8 - 2 r^8 Cos[th]^2 + r^8 Cos[th]^4; input 199: (r^12 - ...)^(1/4)
+    instead of r^3 Sin[th]^2), Examples_AI/15 inputs 81 and 505-509.
+
+B3. [OPEN] gaPE and the two index positions on a chart. gaPE of a sum
+    expands term by term, so e_1 + e^1 is combined only on charts with an
+    orthonormal metric (gaPE[e_1 + e^1] = 2 e_1; in Cl[2,1] gaPE[e_3 + e^3]
+    = 0). On other charts Expand[gaIndexDown[gaPE[...]]] is needed, also to
+    reduce the difference of two equal chart expressions to 0.
+
+B4. [OPEN] Matrix representations and coefficients of a second algebra.
+    - gaToMatrixRepresentation: for Cl[p,q] the automatic field factor of a
+      multivector with quaternion coefficients is 1. If the representation
+      itself has quaternion entries (default Cl[0,2], Cl[0,3], Cl[1,3]) the
+      coefficients cannot be told from the entries (warning
+      gaToMatrixRepresentation::quaternionEntries). Tensor product algebras
+      keep the factor 4 (not examined).
+    - gaFromMatrixRepresentation: the round trip with complex coefficients
+      holds for representations without complex entries and for Method ->
+      {"IdealBasis", "CoefficientDomain" -> Complexes}. The other
+      representations with complex entries (default Cl[0,1], Cl[1,2],
+      Cl[3,0]) return real coefficients only.
+    - The matrix case with field elements and algebra elements together is
+      marked unfinished in GA.nb (Abort).
+
+B5. [OPEN] Heavy chart computations.
+    - Examples_AI/13: input 309 passes 4.8 GB and input 313 runs over 30
+      minutes (gaDefineCoordinateChart for the parametric surfaces).
+    - Charts with a non-diagonal metric in five dimensions (Ex13-5.0.2,
+      sphere of Snygg problem 182): Simplify of the Christoffel symbols does
+      not finish (the inverse metric is not simplified, up to 85 000 leaves
+      per symbol). Way out: "SimplifyChristoffelSymbols" -> False (chart in
+      125 s, 178 MB) or a function with a time limit,
+      (TimeConstrained[Simplify[#], 5, #] &) (418 s).
+    - Examples_AI/14 section 11.76: gaFunctionOfMV[Exp, ..., Method ->
+      {"SpectralBasis", ...}] in Cl[2,2] is killed at the memory limit; the
+      old output is kept and the check after it shows an unevaluated lhs.
+
+B6. [OPEN, no decision yet] A basis element of grade 2 or higher as
+    direction of a SCALAR function: gaDirectionalDerivative gives the sum of
+    the partial derivatives over its indices (warning
+    gaDerivativeExpand::directionSum), gaMultivectorDerivative[f, e12] gives
+    0 (contraction). The two functions differ there.
+
+B7. [OPEN] gaCharacteristicPolynomial with an explicit Method -> "TauFLSJ"
+    for a full multivector with p+q = 11 needs more than 4.5 GB, because the
+    polynomial variable is kept inside all coefficients. Method -> Automatic
+    uses "Matrix" for p+q > 7, so only the explicit method is concerned.
+
+B8. [OPEN, text of a message] gaReciprocalVectors::notABase says "are
+    linearly dependent (their outer product has zero magnitude)". In a
+    degenerate algebra the message is also given, rightly, for linearly
+    independent vectors that span a degenerate subspace
+    (gaReciprocalVectors[{e1, e2, e3}] in Cl[1,1,1]): the magnitude is zero
+    because of the metric.
+
+B9. [OPEN, small]
+    - The obsolete names gaGetGrade, gaGetMVComponents and
+      gaVectorSpaceDimension have a usage message but no page (their
+      messages link to the pages of the new names).
+    - ShowStatus was never tried in a notebook window: the packet
+      FrontEnd`SetNotebookStatusLine is accepted by the headless front end,
+      but whether the text appears can only be seen interactively. Without
+      a front end the call gives LinkObject::linkv and $Failed.
+    - MultivectorHandbook_AI/12-12-1, section 3, does not set its chart; the
+      stored results of inputs 88-95 belong to the spherical chart of
+      Cl[3,0] (initialization inputs 21-23). The whole section does not fit
+      into 5 GB.
+    - MultivectorHandbook_AI/02-01-1 input 447 (generalMV in Cl[9,6]) gives
+      $RecursionLimit::reclim. Sections that pass 5.8 GB and were never
+      re-evaluated: 02-01-1 "Idempotents and left ideals", 03-03-1
+      "Vector-blade products" and "Blade-blade products".
+    - Research/sqrt04DirectSolve.nb (a record of 2025-09-24) does not run
+      with the present package (quaternion elements typed there are not
+      elements of the running field after gaDefineField[Cl[0,2], ...]); its
+      stored outputs are those of the old gaFindAlgebraIsomorphism.
+
+===========================================================================
+C. Design choices of the author (kept on purpose)
+===========================================================================
+
+C1. [KEEP 2026-11-28] An invalid option value does not stop a command: the
+    message gaOptionCheck::invldopt is given and the default value is used
+    (gaInverse[mv, Method -> "Bogus"], gaDefinePositionVector[..., Quiet ->
+    3]). The message names the function whose options stand in
+    OptionsPattern[...], for a list of functions the whole list.
+
+C2. [KEEP 2026-11-28] Defaults of Quiet: True for gaFunctionOfMV,
+    gaSqrtOfMV, gaFunctionOfMatrix, gaIsomorphicAlgebrasQ,
+    gaDiagonalizableQ, gaPullBack, gaPlotCoordinateSystem,
+    gaGeneralisedSpectralBasis; False for gaSpinor and
+    gaDefineMatrixRepresentation (they print their construction).
+    gaGeneralMultivector has Quiet -> Automatic.
+
+C3. [KEEP 2026-11-28] gaExpOfMV with a symbolic coefficient returns a
+    Piecewise over the sign of the square with the default branch $Failed;
+    there is no Assumptions option, the user applies Simplify[..., x > 0].
+    For n > 3 a real result is written with complex exponentials (apply
+    ExpToTrig). gaPossibleZeroQ cannot compare the Piecewise form with the
+    closed form.
+
+C4. [KEEP 2026-11-28] gaFunctionOfMV has the default "CoefficientDomain" ->
+    Complexes: a real result is written with complex numbers
+    (gaFunctionOfMV[Exp, t e12] -> 1/(2 E^(I t)) + ...), and for a real
+    multivector with 50 digits the coefficients carry zero imaginary parts
+    of finite accuracy. Method -> {"SpectralBasis", "CoefficientDomain" ->
+    Reals} gives Cos[t] + Sin[t] e12 (labelled experimental in the code).
+
+C5. [KEEP 2026-11-28] The involutions (gaReverse, gaCliffordConjugate,
+    gaGradeNegate, ...) stay unevaluated on an unexpanded product until gaPE
+    is applied; the usage messages say so.
+
+C6. [KEEP 2026-12-15] Quaternion units are coefficients and are not
+    conjugated by gaReverse and gaCliffordConjugate, which are then not
+    anti-automorphisms. "ConjugateFieldElements" -> True conjugates them
+    (quaternion coefficients only, not complex numbers, not coefficients
+    with the tag "Field"). gaGradeInverse and gaHermitianConjugate have no
+    such option.
+
+C7. [KEEP 2026-11-28] gaHermitianConjugate returns the result in the
+    reciprocal (upper-index) basis; symbolic coefficients are taken as real
+    unless "SymbolicCoefficients" -> Complexes.
+
+C8. [KEEP 2026-11-28] gaInverse with Method -> Automatic uses "TauFLSJ" in
+    all dimensions, although "Matrix" is faster above n = 7 (n = 9: 1.9 s
+    against 4.8 s for integer coefficients).
+
+C9. [KEEP 2026-11-28] gaCliffordDecompose makes a random choice
+    (RandomChoice in the helper of section 10.5, no fixed seed): the
+    factorisation, and the stored outputs of pages that call it, change
+    with every evaluation.
+
+C10. [KEEP 2026-11-28] gaGradeList[0] = {0}, although zero has no definite
+    grade (gaVectorOrZeroQ works around it).
+
+C11. [KEEP 2026-11-28] gaSpinor with "gaPrimitiveIdempotent" -> Automatic
+    takes the suboptions of the IdealBasis method of
+    gaDefineMatrixRepresentation, not its own defaults.
+
+C12. [KEEP 2026-11-28] gaDefineMatrixRepresentation with "Grades" -> {1}
+    returns the matrices of the vectors and stores nothing (warning
+    gaDefineMatrixRepresentation::notStored), so gaToMatrixRepresentation
+    cannot use them. gaMatrixRepresentation[alg] can be assigned by hand;
+    gaToMatrixRepresentation checks the stored vector matrices and warns
+    (gaToMatrixRepresentation::wrongSquare) but goes on. The warning
+    gaToMatrixRepresentation::NotBottDimension for complex representations
+    of quaternionic algebras is kept (Quiet -> True suppresses it;
+    "gaFieldFactor" -> 1 is needed there, or the spinor comes out halved).
+
+C13. [KEEP 2026-11-27/28] Chart data are not simplified by default
+    ("SimplifyToBasisElementRules" -> False of gaDefineCoordinateChart).
+    gaDefinePositionVector clears gaRunningCoordinateChart on purpose.
+    Directions of gaDirectionalDerivative must be chart vectors: a direction
+    written with orthonormal basis elements is not expanded.
+
+C14. [KEEP 2026-11-27/28] Inverse functions: the arc-tangent group is not
+    simplified unless Simplify -> True (gaArcTanOfMV[e1/2] -> ArcTan[4/3]
+    e1/2); at branch points an expression with Hold[Log[0]] is returned
+    after the message gaLogOfMV::nolog (no $Failed). gaInvertibleQ uses a
+    relative test (numeric input is divided by its largest coefficient);
+    nearly singular elements are reported as not invertible.
+
+C15. [KEEP 2026-11-28] gaMVFunctionFreeQ does not accept lists (the call
+    stays unevaluated). $gaPackageOptions is read only while the package is
+    loaded; the option names are strings.
+
+C16. [KEEP] mvD[x x[t], x] gives x + x[t] (a chart variable both as symbol
+    and as function), with the warning mvD::mixed.
+
+===========================================================================
+D. Behaviour to know
+===========================================================================
+
+Input and notation
+------------------
+D1. The input form e[...] is converted by $PreRead when a cell is parsed,
+    with the algebra that is running at that moment. A cell that defines a
+    new algebra and a cell that uses its elements must be separate cells
+    (otherwise checkIndexConsistency::IndexTooLarge, or elements of the old
+    algebra). Vectors defined under one algebra keep its tag
+    (gaGetAlgebra::multipleAlgebras after a switch). In a notebook that is
+    evaluated with NotebookEvaluate and whose boxes were made without GA.nb
+    loaded, e[1, 2] is not converted; use gaOrthonormalBasis[...][[k]].
+D2. Basis elements must be typed with increasing indices: e[2,1] gives
+    gaDefineInput::UnorderedSet; e_31 is -e[1,3].
+D3. A product written by juxtaposition (Times of two multivectors) is not
+    the geometric product.
+D4. A coefficient head that is also the name of a multivector or of a
+    function (u = Sum[u[j] e_j]) sends the evaluation into $RecursionLimit.
+    The coefficient symbol of gaGeneralMultivector gets the attribute
+    NHoldAll.
+D5. The colour list of the notations is exhausted early
+    (gaDefineNotation::maxColorLimit): tensor products and fields take
+    colours from the same list as the algebras. The extra colours do not
+    consume random numbers of the user.
+D6. gaDefineOrthonormalBasis keeps a field chosen with gaDefineField
+    ("DefineField" -> Automatic); "DefineField" -> True resets the field to
+    quaternions at every call. A field element of a field that is not the
+    running one is not multiplied (gaProductExpand::foreignField).
+
+Products and elementary operations
+----------------------------------
+D7. InnerProduct with a scalar factor is 0 (Hestenes convention):
+    InnerProduct[2, e1] = 0. The decomposition nabla = Sum e^k (e_k . nabla)
+    must be applied to the whole field. Never replace chart elements by
+    symbols inside an unevaluated product: the arguments become scalars and
+    the product 0.
+D8. A sum of expanded gaPE results divided by a number is returned in
+    factored chunks until it is wrapped in Expand.
+D9. gaPE[..., "InactivateProductPairExpand" -> True] returns nested
+    Inactive[gaProductPairExpand][...]; Activate gives the expanded result.
+D10. gaGradeList[expr] is the list of grades present, not the grade parts
+    (gaGetMV[expr, {k}]). gaVariables follows Variables: non-polynomial
+    parts are returned as variables. gaOrthogonalize does not normalise, and
+    Method -> "Metric" can change the order of the vectors.
+D11. gaWalshProduct is not faster than gaPE with the default
+    "gaWalshProductExpansion" -> True (gaPE uses the same method); it forces
+    the method and reports when it does not apply.
+D12. D acts through basis elements as constants, and D of an unexpanded
+    GeometricProduct gives formal derivatives; the scalar derivative of the
+    package is mvD (product rule, order of factors kept). Integrate and
+    FourierTransform act on multivector integrands directly; the package
+    function is gaMVIntegrate. The orientation of the fundamental theorem in
+    the Hestenes-Sobczyk form is opposite to the classical Green formula.
+
+Functions of multivectors
+-------------------------
+D13. gaSqrtOfMV returns a list of all roots for n <= 3 (Method Automatic or
+    "CoordinateFree") but a single multivector for n > 3 and for Method ->
+    "gaMatrixRepresentation". Roots of scalars form continuous families with
+    generated parameters C[i, j]; nested radicals give many
+    PossibleZeroQ::ztest1 messages and huge expressions.
+D14. gaArcSinOfMV, gaArcCosOfMV, gaArcSinhOfMV, gaArcCoshOfMV with
+    PrincipalValue -> False return candidates that are not verified.
+    gaArcCoshOfMV gives another branch than gaFunctionOfMV[ArcCosh, ...]
+    (both are right). Exact results are very long.
+D15. gaFunctionOfMV accepts only the methods "SpectralBasis" and "Matrix".
+    For a symbolic vector it returns closed forms that need assumptions on
+    the sign of the square for comparisons. gaFunctionOfMatrix results are
+    not simplified. gaLogOfMV returns {} when there is no logarithm.
+    gaGeneralisedSpectralBasis returns a pure function in \[FormalX].
+D16. elementaryFunctionTidy collects a result only when that lowers the
+    number of basis elements in it (gaCosOfMV[e1 + e2] = Cos[Sqrt[2]]).
+
+Inverse, determinant, characteristic polynomial
+-----------------------------------------------
+D17. For approximate input the zero tolerance of gaInverse is scaled with
+    the size of the coefficients. By design gaInverse[1 + 1.000001 e1] is
+    Infinity with the default tolerance; "ZeroTolerance" -> 10^-13 or 0
+    inverts it.
+D18. With quaternion coefficients or coefficients of a second Clifford
+    algebra (gaDefineField) only the Faddeev-LeVerrier-Souriau recursion is
+    valid. gaInverse uses it automatically; an explicit "TauFLSJ", "Matrix",
+    "GeneralFunction" or "Involutions" gives the message
+    gaInverse::coefficientMethod and the recursion is used. A plain result
+    has the coefficients collected at each basis element.
+D19. Removed method names: gaCharacteristicPolynomial and gaDeterminantOfMV
+    reject "Involutions" and "FaddeevLieVerrierSouriauBell", gaInverse
+    rejects "Blade" and "FaddeevLieVerrierSouriauWithShortTermination"
+    (invldopt, default method used). gaInverse accepts "Involutions". The
+    removed methods are in Obsolete/GA_Old.nb (gaInverseObsolete,
+    gaCharacteristicPolynomialObsolete, ...).
+    gaFaddeevLieVerrierSouriauInverse[mv] without the number of steps runs
+    the full recursion with gaDimensionOfRepresentation[algebra] steps.
+D20. gaFaddeevLieVerrierSouriauCoefficients[A] returns {-1, ..., -Det(A)},
+    the opposite overall sign to the recursion of the handbook.
+    gaDimensionOfMatrixRepresentation is the dimension of the real (Bott)
+    representation, not the degree 2^[(n+1)/2] of the characteristic
+    polynomial.
+D21. The time of a symbolic gaCharacteristicPolynomial changes by a factor
+    3 to 4 with $ModuleNumber (the names of local symbols change the order
+    of terms in tauFLSJ); stored timings of the page change without any
+    change of speed.
+D22. In a degenerate algebra Cl(p,q,r) gaTauInvolution counts the null
+    vectors (d = p+q+r); the tau-FLS method is correct for r > 0 (checked
+    in nine algebras).
+D23. gaInverse[e_J] is the reciprocal element e^J for every basis blade.
+
+Matrix representations, isomorphisms
+------------------------------------
+D24. gaToCliffordMatrixRepresentation uses its own fixed matrices,
+    independent of gaDefineMatrixRepresentation. "BasisVectorsReordering"
+    that exchanges vectors of different signature is ignored with a message.
+D25. gaFindAlgebraIsomorphism returns a list of lists of rules (all
+    isomorphisms), {} with a message for a negative answer; "GraphType" is
+    ignored (gaFindAlgebraIsomorphism::obsoleteOption). "Verify" -> False is
+    the default, because gaVerifyAlgebraIsomorphism costs about 1 MB per
+    verified 16-dimensional isomorphism (the package caches every expanded
+    product). The graph functions (gaAlgebraMultiplicationTableGraph) are in
+    Obsolete/GA_Old.nb.
+D26. gaGeneralMultivector does not support tensor product algebras
+    (gaGeneralMultivector::tensorProduct); when the basis is not defined it
+    creates only the three-argument container gaOrthonormalBasis[al,
+    ordering, All].
+
+Charts, frames, derivatives
+---------------------------
+D27. gaVectorDerivative needs a coordinate chart and returns derivative
+    objects that gaDerivativeExpand expands. The multivector derivative by
+    a multivector variable is gaMultivectorDerivative[F, "Variable" -> X]
+    (also for a variable in an oblique basis); a "Variable" that is not
+    linear in its symbols gives gaMultivectorDerivative::variable and
+    $Failed.
+D28. A scalar direction of a function of a point gives 0 with the warning
+    gaDerivativeExpand::scalarDirection (since 2026-12-21). A derivative by
+    a scalar part exists only for a multivector variable ("Variable" -> X,
+    or "DirectionalDerivativeVariables").
+D29. Charts with a frame that is not a coordinate frame (frame passed with
+    "PatchData"): the properties "FrameMatrix" and "ConnectionCoefficients"
+    are stored and used for the derivatives; gaFlatSpaceQ is False for every
+    such chart, also in flat space; "ChristoffelSymbolsOfSecondKind" is
+    still the array of the metric formula but is not used; a point given by
+    numbers leaves the derivative unevaluated. gaLieBracketCoefficient is
+    computed from the frame vectors (0 on coordinate charts).
+D30. An operator inside a function, g[b + gaMultivectorDerivative[...]], is
+    returned unchanged (no defined meaning). The direct evaluation is 2.5
+    to 3 times slower than the old rule lists on deeply nested products of
+    sums. The rule lists are kept as an independent second way in
+    Obsolete/GA_Old.nb (gaDerivativeExpandOld, gaToDirectionalDerivativeOld;
+    they share the products, gaIndexDown and the chart definitions with the
+    direct code). gaDerivativeExpand has no option MaxIterations.
+D31. mvD of a multivector in the Association form returns the Association
+    form. When the derivative by a chart parameter leaves the tangent space
+    it is returned in the orthonormal basis (mvD::chartParameter).
+D32. On a chart with non-diagonal metric a single index of a multi-index
+    element is moved by writing the element with that index in both
+    positions (lower one first). In Cl[p,q,r] an element with a null index
+    is left unchanged without an index list; with a list the non-null
+    indices are moved and the null ones named (gaIndexUp::nullIndexList).
+D33. In a degenerate algebra a list that spans a nondegenerate subspace has
+    reciprocal vectors (gaReciprocalVectors[{e1 + e3, e2}] in Cl[1,1,1]);
+    gaReciprocalBasis[Cl[1,1,1]] gives $Failed with
+    gaReciprocalBasis::degenerate.
+D34. Two definitions of combineOrthonormalChartIndices stand in two
+    sections on purpose: the chart symbols are public only from section 14
+    on.
+
+Headless front end, notebooks
+-----------------------------
+D35. The headless front end ends with SIGSEGV when an output cell contains
+    an unevaluated NIntegrate times a basis element (not checked
+    interactively), and on the graph cells of Obsolete/GA_Old.nb.
+D36. Public names without usage message are internal ones only (after the
+    port of part A): BeginPrivate, EndPrivate, DeclareIntoContext,
+    MissingForwardDeclarations, StringListPrintableString,
+    TheContextSymbolList, $GAPackageContext, $gaPackageHasBeenLoaded,
+    $GAPackageOnlyContextPath, $GAPackagePrivateContext,
+    $GAUnprotectionList. The alias pages (CGP, GP, IP, LC, OP, RC, gaPE,
+    gaDE) are symbolic links to the pages of the full names.
+D37. Timing-dependent outputs left in the pages on purpose:
+    gaSignedCayleyTable.nb input 12 and gaFindAlgebraIsomorphism.nb input
+    16. Every page input with a random call has a SeedRandom.
+D38. Notebooks that still call removed methods or old functions and were
+    left as records: Research/FunctionsOfMVApplicationsAndProof.nb and
+    Research/Finished/FunctionsOfMVnDMinPoly.nb (gaFunctionOfMV methods
+    "CoordinateFree", "MinimalPolynomial"), the _suggestion pages of
+    gaCharacteristicPolynomial and gaDeterminantOfMV, the timing cell with
+    Method -> "Blade" in Tests/BladeDecompositionsR.nb,
+    Tests/findAlgebraIsomorphism.nb (analysis of the old function). The old
+    copies of the package in Develop/, Obsolete/ and Research/Finished keep
+    removed functions on purpose.

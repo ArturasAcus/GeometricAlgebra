@@ -1,0 +1,2129 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     86416,       2119]
+NotebookOptionsPosition[     68522,       1740]
+NotebookOutlinePosition[     76204,       1902]
+CellTagsIndexPosition[     75648,       1882]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["gaSegmentIntegrate", "Title",
+ Editable->True,
+ Deletable->True,
+ TaggingRules->{},
+ CellEventActions->{Inherited, {"KeyDown", "\t"} :> Replace[SelectionMove[
+       SelectedNotebook[], After, Cell]; NotebookFind[
+       SelectedNotebook[], 
+       StringReplace["TabNext", $CellContext`rules], Next, CellTags, 
+       AutoScroll -> True, WrapAround -> True], Blank[NotebookSelection] :> 
+     SelectionMove[
+       SelectedNotebook[], All, CellContents, AutoScroll -> True]], 
+   PassEventsDown -> False, PassEventsUp -> False},
+ CellTags->{"Name", "TabNext", "TemplateCell", "Title"},
+ CellID->1964559440,ExpressionUUID->"71c2d8b5-e07b-415f-9995-244bc8194a96"],
+
+Cell[TextData[{
+ "Directed integral of a field along a straight segment  ",
+ StyleBox["[written by Claude (Fable 5.2) on 2026-11-24 in the style of \
+gaTauInvolution.nb]",
+  FontSlant->"Italic",
+  FontColor->GrayLevel[0.5]]
+}], "Text",
+ Editable->True,
+ Deletable->True,
+ TaggingRules->{},
+ CellEventActions->{Inherited, {"KeyDown", "\t"} :> Replace[SelectionMove[
+       SelectedNotebook[], After, Cell]; NotebookFind[
+       SelectedNotebook[], 
+       StringReplace["TabNext", $CellContext`rules], Next, CellTags, 
+       AutoScroll -> True, WrapAround -> True], Blank[NotebookSelection] :> 
+     SelectionMove[
+       SelectedNotebook[], All, CellContents, AutoScroll -> True]], 
+   PassEventsDown -> False, PassEventsUp -> False},
+ CellTags->{"DefaultContent", "Description", "TabNext", "TemplateCell"},
+ CellID->584055651,ExpressionUUID->"cdce95a4-6d9e-4eb0-8b7a-b3a8683c8586"],
+
+Cell[CellGroupData[{
+
+Cell["Documentation", "Section",
+ Deletable->True,
+ TaggingRules->{"TemplateGroupName" -> "Documentation"},
+ CellTags->{"Documentation", "TemplateSection"},
+ CellID->301243760,ExpressionUUID->"1e55a019-bfa6-44c5-8e98-0a5c14ede59d"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Usage",
+ Cell[BoxData[
+  PaneSelectorBox[{True->
+   TemplateBox[{"Usage", 
+     Cell[
+      BoxData[
+       FrameBox[
+        Cell[
+         TextData[{
+          "Document input usage cases by first typing an input structure, \
+then pressing ", 
+           Cell[
+            BoxData[
+             StyleBox[
+              DynamicBox[
+               ToBoxes[
+                
+                If[$OperatingSystem === 
+                 StringReplace["MacOSX", $CellContext`rules], 
+                 StringReplace["\[ReturnKey]", $CellContext`rules], 
+                 StringReplace["\[EnterKey]", $CellContext`rules]], 
+                StandardForm], SingleEvaluation -> True, Evaluator -> 
+               StringReplace["System", $CellContext`rules]], 
+              ShowStringCharacters -> False]]], 
+           " to add a brief explanation of the function\[CloseCurlyQuote]s \
+behavior for that structure. Pressing ", 
+           Cell[
+            BoxData[
+             StyleBox[
+              DynamicBox[
+               ToBoxes[
+                
+                If[$OperatingSystem === 
+                 StringReplace["MacOSX", $CellContext`rules], 
+                 StringReplace["\[ReturnKey]", $CellContext`rules], 
+                 StringReplace["\[EnterKey]", $CellContext`rules]], 
+                StandardForm], SingleEvaluation -> True, Evaluator -> 
+               StringReplace["System", $CellContext`rules]], 
+              ShowStringCharacters -> False]]], 
+           " repeatedly will create new cases as needed. Every input usage \
+case defined above should be demonstrated explicitly here.\n\nSee existing \
+documentation pages for examples."}], "MoreInfoText"], Background -> 
+        GrayLevel[0.95], FrameMargins -> 20, FrameStyle -> GrayLevel[0.9], 
+        RoundingRadius -> 5, ImageSize -> {
+          Scaled[0.65], Automatic}]], "MoreInfoText", Deletable -> True, 
+      CellTags -> {"SectionMoreInfoUsage"}, 
+      CellMargins -> {{66, 66}, {15, 15}}]},
+    "MoreInfoOpenerButtonTemplate"]}, Dynamic[
+    CurrentValue[
+     EvaluationNotebook[], {TaggingRules, 
+      StringReplace["ResourceCreateNotebook", $CellContext`rules]}]],
+   ImageSize->Automatic]],ExpressionUUID->
+  "4ce0422c-9ab2-4fcf-b926-29bb592416ee"]
+}], "Subsection",
+ Deletable->True,
+ TaggingRules->{"TemplateGroupName" -> "Usage"},
+ DefaultNewCellStyle->{"UsageInputs", FontFamily -> "Source Sans Pro"},
+ CellTags->{"TemplateCellGroup", "Usage"},
+ CellID->1221818116,ExpressionUUID->"900781e5-770a-4363-ba38-60d667c1bc08"],
+
+Cell[BoxData[
+ RowBox[{"gaSegmentIntegrate", "[", 
+  RowBox[{"F", ",", " ", "a", ",", " ", "b"}], "]"}]], "UsageInputs",
+ TaggingRules->{},
+ FontFamily->"Source Sans Pro",
+ CellTags->{"DefaultContent", "TabNext"},
+ CellID->852339492,ExpressionUUID->"46d9957f-cbb4-48ca-8501-cd5589a8ca77"],
+
+Cell["\<\
+computes the directed integral \[Integral] F dx of the field F along the \
+straight segment from the point a to the point b.\
+\>", "UsageDescription",
+ TaggingRules->{},
+ CellTags->{"DefaultContent", "TabNext"},
+ CellID->1958604297,ExpressionUUID->"2ccde363-ed7b-4645-abb4-4c5daf483a45"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Details & Options",
+ Cell[BoxData[
+  PaneSelectorBox[{True->
+   TemplateBox[{"Notes", 
+     Cell[
+      BoxData[
+       FrameBox[
+        Cell[
+        "Give a detailed explanation of how the function is used and \
+configured (e.g. acceptable input types, result formats, options \
+specifications, background information). This section may include multiple \
+cells, bullet lists, tables, hyperlinks and additional styles/structures as \
+needed.\n\nAdd any other information that may be relevant, such as when the \
+function was first discovered or how and why it is used within a given field. \
+Include all relevant background or contextual information related to the \
+function, its development, and its usage.", "MoreInfoText"], Background -> 
+        GrayLevel[0.95], FrameMargins -> 20, FrameStyle -> GrayLevel[0.9], 
+        RoundingRadius -> 5, ImageSize -> {
+          Scaled[0.65], Automatic}]], "MoreInfoText", Deletable -> True, 
+      CellTags -> {"SectionMoreInfoNotes"}, 
+      CellMargins -> {{66, 66}, {15, 15}}]},
+    "MoreInfoOpenerButtonTemplate"]}, Dynamic[
+    CurrentValue[
+     EvaluationNotebook[], {TaggingRules, 
+      StringReplace["ResourceCreateNotebook", $CellContext`rules]}]],
+   ImageSize->Automatic]],ExpressionUUID->
+  "37b6f65a-5447-4d09-9744-c31895ec015c"]
+}], "Subsection",
+ Deletable->True,
+ TaggingRules->{"TemplateGroupName" -> "Notes"},
+ DefaultNewCellStyle->"Notes",
+ CellTags->{"Details & Options", "Notes", "TemplateCellGroup"},
+ CellID->1722187764,ExpressionUUID->"6b950db0-9720-4fe0-ac6e-c5f891ea9009"],
+
+Cell["\<\
+a and b are the position vectors of the end points. The segment is \
+parametrized as x = a + t (b \[Minus] a), 0 \[LessEqual] t \[LessEqual] 1, \
+with a local parameter, and the integral is computed by gaDirectedIntegrate.\
+\>", "Notes",
+ Editable->True,
+ TaggingRules->{},
+ CellTags->"TabNext",
+ CellID->1972467418,ExpressionUUID->"7e3cd2c4-d9e8-493f-ad71-b66b8f9367bb"],
+
+Cell["\<\
+The field F is a constant multivector, a Function that is applied to the \
+position vector x, or an expression in the coordinates named by the option \
+\"Coordinates\" -> {x1, \[Ellipsis], xn}.\
+\>", "Notes",
+ Editable->True,
+ TaggingRules->{},
+ CellTags->"TabNext",
+ CellID->258984022,ExpressionUUID->"4e3531f2-8a5f-41ba-b328-cd69a11dabcb"],
+
+Cell["\<\
+The options are those of gaDirectedIntegrate: \"Side\" (\"Left\": F dx, \
+\"Right\": dx F, \"Inner\", \"InnerRight\", \"Outer\", \"OuterRight\", \
+\"Scalar\": F |dx|, {\"TwoSided\", G}: G dx F), \"Coordinates\", Assumptions, \
+\"Numeric\", \"IntegrateOptions\". They are checked by gaDirectedIntegrate.\
+\>", "Notes",
+ Editable->True,
+ TaggingRules->{},
+ CellTags->"TabNext",
+ CellID->1356052186,ExpressionUUID->"d78a5ff3-d6c0-4dfa-af5a-4283bb59fe93"],
+
+Cell["\<\
+The algebra may have any signature. The point 0 (the origin) may be given as \
+the number 0.\
+\>", "Notes",
+ Editable->True,
+ TaggingRules->{},
+ CellTags->"TabNext",
+ CellID->906831455,ExpressionUUID->"2bebaeaf-4284-4cc2-b7d7-01bb5572a623"],
+
+Cell["\<\
+Options: \"Side\" -> \"Left\", \"Coordinates\" -> None, Assumptions -> True, \
+\"Numeric\" -> False, \"IntegrateOptions\" -> {}.\
+\>", "Notes",
+ Editable->True,
+ TaggingRules->{},
+ CellTags->"TabNext",
+ CellID->1489965841,ExpressionUUID->"4dad2d38-6f93-4a6a-8f5b-88fe1caef47d"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Examples",
+ Cell[BoxData[
+  PaneSelectorBox[{True->
+   TemplateBox[{"Examples", 
+     Cell[
+      BoxData[
+       FrameBox[
+        Cell[
+         TextData[{
+          "Demonstrate the function\[CloseCurlyQuote]s usage, starting with \
+the most basic use case and describing each example in a preceding text cell.\
+\n\nWithin a group, individual examples can be delimited by inserting page \
+breaks between them (either using ", 
+           Cell[
+            BoxData[
+             StyleBox[
+              TemplateBox[{
+                StyleBox[
+                "\"[Right-click]\"", FontFamily -> "Source Sans Pro", 
+                 FontWeight -> "SemiBold", FontColor -> GrayLevel[0.28627], 
+                 FontSize -> 14, StripOnInput -> False], 
+                StyleBox[
+                "\" \[FilledRightTriangle] \"", FontFamily -> 
+                 "Source Sans Pro", FontSize -> 13.86, FontColor -> 
+                 GrayLevel[0.5], StripOnInput -> False], 
+                StyleBox[
+                "\"Insert Page Break\"", FontFamily -> "Source Sans Pro", 
+                 FontWeight -> "SemiBold", FontColor -> GrayLevel[0.28627], 
+                 FontSize -> 14, StripOnInput -> False]}, "RowDefault"], 
+              ShowStringCharacters -> False]]], 
+           " between cells or through the menu using ", 
+           Cell[
+            BoxData[
+             StyleBox[
+              TemplateBox[{
+                StyleBox[
+                "\"Insert\"", FontFamily -> "Source Sans Pro", FontWeight -> 
+                 "SemiBold", FontColor -> GrayLevel[0.28627], FontSize -> 14, 
+                 StripOnInput -> False], 
+                StyleBox[
+                "\" \[FilledRightTriangle] \"", FontFamily -> 
+                 "Source Sans Pro", FontSize -> 13.86, FontColor -> 
+                 GrayLevel[0.5], StripOnInput -> False], 
+                StyleBox[
+                "\"Page Break\"", FontFamily -> "Source Sans Pro", FontWeight -> 
+                 "SemiBold", FontColor -> GrayLevel[0.28627], FontSize -> 14, 
+                 StripOnInput -> False]}, "RowDefault"], ShowStringCharacters -> 
+              False]]], 
+           ").\n\nExamples should be grouped into Subsection and \
+Subsubsection cells similarly to existing documentation pages. Here are some \
+typical Subsection names and the types of examples they normally contain:\n  \
+", 
+           Cell[
+            BoxData[
+             StyleBox[
+              TemplateBox[{
+                StyleBox[
+                "\"\[FilledSmallSquare] \"", FontColor -> 
+                 RGBColor[0.8, 0.043, 0.008], StripOnInput -> False], 
+                StyleBox[
+                "\"Basic Examples: \"", FontFamily -> "Source Sans Pro", 
+                 FontWeight -> "SemiBold", FontSize -> 14, StripOnInput -> 
+                 False]}, "RowDefault"], ShowStringCharacters -> False]]], 
+           "most basic function usage\n  ", 
+           Cell[
+            BoxData[
+             StyleBox[
+              TemplateBox[{
+                StyleBox[
+                "\"\[FilledSmallSquare] \"", FontColor -> 
+                 RGBColor[0.8, 0.043, 0.008], StripOnInput -> False], 
+                StyleBox[
+                "\"Scope: \"", FontFamily -> "Source Sans Pro", FontWeight -> 
+                 "SemiBold", FontSize -> 14, StripOnInput -> False]}, 
+               "RowDefault"], ShowStringCharacters -> False]]], 
+           "input and display conventions, standard computational attributes \
+(e.g. threading over lists)\n  ", 
+           Cell[
+            BoxData[
+             StyleBox[
+              TemplateBox[{
+                StyleBox[
+                "\"\[FilledSmallSquare] \"", FontColor -> 
+                 RGBColor[0.8, 0.043, 0.008], StripOnInput -> False], 
+                StyleBox[
+                "\"Options: \"", FontFamily -> "Source Sans Pro", FontWeight -> 
+                 "SemiBold", FontSize -> 14, StripOnInput -> False]}, 
+               "RowDefault"], ShowStringCharacters -> False]]], 
+           "available options and parameters for the function\n  ", 
+           Cell[
+            BoxData[
+             StyleBox[
+              TemplateBox[{
+                StyleBox[
+                "\"\[FilledSmallSquare] \"", FontColor -> 
+                 RGBColor[0.8, 0.043, 0.008], StripOnInput -> False], 
+                StyleBox[
+                "\"Applications: \"", FontFamily -> "Source Sans Pro", 
+                 FontWeight -> "SemiBold", FontSize -> 14, StripOnInput -> 
+                 False]}, "RowDefault"], ShowStringCharacters -> False]]], 
+           "standard industry or academic applications\n  ", 
+           Cell[
+            BoxData[
+             StyleBox[
+              TemplateBox[{
+                StyleBox[
+                "\"\[FilledSmallSquare] \"", FontColor -> 
+                 RGBColor[0.8, 0.043, 0.008], StripOnInput -> False], 
+                StyleBox[
+                "\"Properties and Relations: \"", FontFamily -> 
+                 "Source Sans Pro", FontWeight -> "SemiBold", FontSize -> 14, 
+                 StripOnInput -> False]}, "RowDefault"], ShowStringCharacters -> 
+              False]]], "how the function relates to other functions\n  ", 
+           Cell[
+            BoxData[
+             StyleBox[
+              TemplateBox[{
+                StyleBox[
+                "\"\[FilledSmallSquare] \"", FontColor -> 
+                 RGBColor[0.8, 0.043, 0.008], StripOnInput -> False], 
+                StyleBox[
+                "\"Possible Issues: \"", FontFamily -> "Source Sans Pro", 
+                 FontWeight -> "SemiBold", FontSize -> 14, StripOnInput -> 
+                 False]}, "RowDefault"], ShowStringCharacters -> False]]], 
+           "limitations or unexpected behavior a user might experience\n  ", 
+           Cell[
+            BoxData[
+             StyleBox[
+              TemplateBox[{
+                StyleBox[
+                "\"\[FilledSmallSquare] \"", FontColor -> 
+                 RGBColor[0.8, 0.043, 0.008], StripOnInput -> False], 
+                StyleBox[
+                "\"Neat Examples: \"", FontFamily -> "Source Sans Pro", 
+                 FontWeight -> "SemiBold", FontSize -> 14, StripOnInput -> 
+                 False]}, "RowDefault"], ShowStringCharacters -> False]]], 
+           "particularly interesting, unconventional, or otherwise unique \
+usage"}], "MoreInfoText"], Background -> GrayLevel[0.95], FrameMargins -> 20, 
+        FrameStyle -> GrayLevel[0.9], RoundingRadius -> 5, ImageSize -> {
+          Scaled[0.65], Automatic}]], "MoreInfoText", Deletable -> True, 
+      CellTags -> {"SectionMoreInfoExamples"}, 
+      CellMargins -> {{66, 66}, {15, 15}}]},
+    "MoreInfoOpenerButtonTemplate"]}, Dynamic[
+    CurrentValue[
+     EvaluationNotebook[], {TaggingRules, 
+      StringReplace["ResourceCreateNotebook", $CellContext`rules]}]],
+   ImageSize->Automatic]],ExpressionUUID->
+  "1b2ca6f3-b2e7-49e2-896d-86f7e140651e"]
+}], "Section",
+ Editable->True,
+ Deletable->True,
+ TaggingRules->{"TemplateGroupName" -> "Examples"},
+ CellTags->{"Examples", "TemplateCellGroup"},
+ CellID->659211026,ExpressionUUID->"dc95ce08-0f93-40c1-b293-92a11aa3ceb7"],
+
+Cell["\<\
+To test usage examples make sure the package has been loaded:\
+\>", "Text",
+ Editable->True,
+ Deletable->True,
+ TaggingRules->{},
+ CellEventActions->{Inherited, {"KeyDown", "\t"} :> Replace[SelectionMove[
+       SelectedNotebook[], After, Cell]; NotebookFind[
+       SelectedNotebook[], 
+       StringReplace["TabNext", $CellContext`rules], Next, CellTags, 
+       AutoScroll -> True, WrapAround -> True], Blank[NotebookSelection] :> 
+     SelectionMove[
+       SelectedNotebook[], All, CellContents, AutoScroll -> True]], 
+   PassEventsDown -> False, PassEventsUp -> False},
+ CellTags->{"DefaultContent", "Description", "TabNext", "TemplateCell"},
+ CellID->2089799306,ExpressionUUID->"17064f7b-4faf-4dba-be6d-40da698ed6d0"],
+
+Cell[BoxData[
+ RowBox[{"If", "[", 
+  RowBox[{
+   RowBox[{"Not", "[", 
+    RowBox[{"MemberQ", "[", 
+     RowBox[{
+      RowBox[{"Contexts", "[", "]"}], ",", "\"\<GeometricAlgebra`\>\""}], 
+     "]"}], "]"}], ",", 
+   RowBox[{"NotebookEvaluate", "[", 
+    RowBox[{"FileNameJoin", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"ParentDirectory", "[", 
+        RowBox[{"NotebookDirectory", "[", 
+         RowBox[{"EvaluationNotebook", "[", "]"}], "]"}], "]"}], 
+       ",", "\"\<GA.nb\>\""}], "}"}], "]"}], "]"}]}], "]"}]], "Input",
+ CellLabel->" In[1]:=",
+ CellID->440666147,ExpressionUUID->"a25d48ed-5d50-45a1-a5ed-34b96f446069"],
+
+Cell[CellGroupData[{
+
+Cell["Basic Examples", "Subsection",
+ CellID->1532728010,ExpressionUUID->"62eba7d7-3dc2-413a-95e0-d0567bd30e9a"],
+
+Cell["\<\
+Define the orthonormal basis of Cl(2,0). The basis elements are then entered \
+as \|01d556[1], \|01d556[1,2], \[Ellipsis]\
+\>", "Text",
+ CellID->509450838,ExpressionUUID->"bdb2ce67-2191-40cc-83ad-31b213dbe713"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"gaDefineOrthonormalBasis", "[", 
+   RowBox[{
+    RowBox[{"Cl", "[", 
+     RowBox[{"2", ",", " ", "0"}], "]"}], ",", " ", 
+    RowBox[{"Quiet", " ", "->", " ", "True"}]}], "]"}], ";"}]], "Input",
+ CellLabel->" In[2]:=",
+ CellID->807856130,ExpressionUUID->"0ac0bb03-b111-4941-919e-9290b5a376a6"],
+
+Cell["The integral of dx is the difference of the end points:", "Text",
+ CellID->782666406,ExpressionUUID->"512c4d2e-4163-4b7a-baaa-49488f5be46a"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"gaSegmentIntegrate", "[", 
+  RowBox[{"1", ",", " ", 
+   RowBox[{"\[DoubleStruckE]", "[", "1", "]"}], ",", " ", 
+   RowBox[{"p", " ", 
+    RowBox[{"\[DoubleStruckE]", "[", "2", "]"}]}]}], "]"}]], "Input",
+ CellLabel->" In[3]:=",
+ CellID->1365019738,ExpressionUUID->"5f315af8-4286-49ae-ad63-4c6e437ecaad"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"-", 
+   TemplateBox[{
+     TemplateBox[{"1"}, "mvDownUp", DisplayFunction :> (StyleBox[
+        RowBox[{
+          AdjustmentBox[#, BoxBaselineShift -> 1]}], FontSize -> Small, 
+        FontTracking -> StringReplace["Condensed", $CellContext`rules], 
+        AutoSpacing -> False]& ), InterpretationFunction :> (ReleaseHold[
+        RowBox[{
+          StringReplace["mvDownUp", $CellContext`rules], 
+          StringReplace["@@", $CellContext`rules], 
+          MakeExpression[{
+            Take[
+             ReplaceAll[{
+               SlotSequence[1]}, {TemplateArgBox[
+                 Pattern[GeometricAlgebra`p`arg, 
+                  Blank[]], 
+                 Blank[Integer]] :> GeometricAlgebra`p`arg}], 
+             Length[{1}]], 
+            Take[
+             ReplaceAll[{
+               SlotSequence[1]}, {TemplateArgBox[
+                 Pattern[GeometricAlgebra`p`arg, 
+                  Blank[]], 
+                 Blank[Integer]] :> GeometricAlgebra`p`arg}], {
+             Length[{1}] + 1, 
+              Length[{1}]}]}, StandardForm]}]]& ), SyntaxForm -> "fish", 
+      Tooltip -> "mvDownUp[{1}, {}]"], 
+     TemplateBox[{"2", "0", "0"}, "Cl", DisplayFunction -> (SubscriptBox[
+        StyleBox[
+         StringReplace["Cl", $CellContext`rules], {
+         FontColor -> RGBColor[0., 0., 1.]}], 
+        RowBox[{#, 
+          StringReplace[",", $CellContext`rules], #2}]]& ), Tooltip -> None]},
+    
+    "\[DoubleStruckE]",
+    DisplayFunction:>(StyleBox[
+      RowBox[{
+        StyleBox[
+         StringReplace["\[DoubleStruckE]", $CellContext`rules], FontColor -> 
+         RGBColor[0., 0., 1.]], #}], AutoSpacing -> False, FontTracking -> 
+      StringReplace["Condensed", $CellContext`rules]]& ),
+    InterpretationFunction:>(RowBox[{
+       StringReplace["\[DoubleStruckE]", $CellContext`rules], 
+       StringReplace["[", $CellContext`rules], #, 
+       StringReplace[",", $CellContext`rules], #2, 
+       StringReplace["]", $CellContext`rules]}]& ),
+    SyntaxForm->"fish",
+    Tooltip->"Cl[2, 0, 0]"]}], "+", 
+  RowBox[{"p", " ", 
+   TemplateBox[{
+     TemplateBox[{"2"}, "mvDownUp", DisplayFunction :> (StyleBox[
+        RowBox[{
+          AdjustmentBox[#, BoxBaselineShift -> 1]}], FontSize -> Small, 
+        FontTracking -> StringReplace["Condensed", $CellContext`rules], 
+        AutoSpacing -> False]& ), InterpretationFunction :> (ReleaseHold[
+        RowBox[{
+          StringReplace["mvDownUp", $CellContext`rules], 
+          StringReplace["@@", $CellContext`rules], 
+          MakeExpression[{
+            Take[
+             ReplaceAll[{
+               SlotSequence[1]}, {TemplateArgBox[
+                 Pattern[GeometricAlgebra`p`arg, 
+                  Blank[]], 
+                 Blank[Integer]] :> GeometricAlgebra`p`arg}], 
+             Length[{2}]], 
+            Take[
+             ReplaceAll[{
+               SlotSequence[1]}, {TemplateArgBox[
+                 Pattern[GeometricAlgebra`p`arg, 
+                  Blank[]], 
+                 Blank[Integer]] :> GeometricAlgebra`p`arg}], {
+             Length[{2}] + 1, 
+              Length[{2}]}]}, StandardForm]}]]& ), SyntaxForm -> "fish", 
+      Tooltip -> "mvDownUp[{2}, {}]"], 
+     TemplateBox[{"2", "0", "0"}, "Cl", DisplayFunction -> (SubscriptBox[
+        StyleBox[
+         StringReplace["Cl", $CellContext`rules], {
+         FontColor -> RGBColor[0., 0., 1.]}], 
+        RowBox[{#, 
+          StringReplace[",", $CellContext`rules], #2}]]& ), Tooltip -> None]},
+    
+    "\[DoubleStruckE]",
+    DisplayFunction:>(StyleBox[
+      RowBox[{
+        StyleBox[
+         StringReplace["\[DoubleStruckE]", $CellContext`rules], FontColor -> 
+         RGBColor[0., 0., 1.]], #}], AutoSpacing -> False, FontTracking -> 
+      StringReplace["Condensed", $CellContext`rules]]& ),
+    InterpretationFunction:>(RowBox[{
+       StringReplace["\[DoubleStruckE]", $CellContext`rules], 
+       StringReplace["[", $CellContext`rules], #, 
+       StringReplace[",", $CellContext`rules], #2, 
+       StringReplace["]", $CellContext`rules]}]& ),
+    SyntaxForm->"fish",
+    Tooltip->"Cl[2, 0, 0]"]}]}]], "Output",
+ CellChangeTimes->{4.004520420807806*^9},
+ CellLabel->"",
+ CellID->2086610131,ExpressionUUID->"ed67fad1-2d6f-43e3-af70-2c4df37d010b"]
+}, Open  ]],
+
+Cell["The length of the segment:", "Text",
+ CellID->1620910032,ExpressionUUID->"1a1ef3fe-0183-49db-963d-326f8d14e8f8"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"gaSegmentIntegrate", "[", 
+  RowBox[{"1", ",", " ", 
+   RowBox[{"\[DoubleStruckE]", "[", "1", "]"}], ",", " ", 
+   RowBox[{
+    RowBox[{"4", " ", 
+     RowBox[{"\[DoubleStruckE]", "[", "1", "]"}]}], " ", "+", " ", 
+    RowBox[{"4", " ", 
+     RowBox[{"\[DoubleStruckE]", "[", "2", "]"}]}]}], ",", " ", 
+   RowBox[{"\"\<Side\>\"", " ", "->", " ", "\"\<Scalar\>\""}]}], 
+  "]"}]], "Input",
+ CellLabel->" In[4]:=",
+ CellID->1389247689,ExpressionUUID->"231e239e-6c03-4d3e-b042-b3c7cc643898"],
+
+Cell[BoxData["5"], "Output",
+ CellChangeTimes->{4.004520420831479*^9},
+ CellLabel->"",
+ CellID->1970425699,ExpressionUUID->"1b6172af-2930-42af-802c-df3a5114f1fe"]
+}, Open  ]],
+
+Cell["\<\
+The field x: the scalar part is (b\.b2 \[Minus] a\.b2)/2, the bivector part a\
+\[And]b is twice the directed area of the triangle 0, a, b:\
+\>", "Text",
+ CellID->434907149,ExpressionUUID->"98c517a3-edfb-4b1e-a6a4-b43aebae8d58"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"gaSegmentIntegrate", "[", 
+  RowBox[{
+   RowBox[{"Function", "[", 
+    RowBox[{"x", ",", " ", "x"}], "]"}], ",", " ", 
+   RowBox[{"\[DoubleStruckE]", "[", "1", "]"}], ",", " ", 
+   RowBox[{
+    RowBox[{"\[DoubleStruckE]", "[", "1", "]"}], " ", "+", " ", 
+    RowBox[{"2", " ", 
+     RowBox[{"\[DoubleStruckE]", "[", "2", "]"}]}]}]}], "]"}]], "Input",
+ CellLabel->" In[5]:=",
+ CellID->43953174,ExpressionUUID->"d297ebb5-cb93-448d-897d-1602ef00b15c"],
+
+Cell[BoxData[
+ RowBox[{"2", "+", 
+  RowBox[{"2", " ", 
+   TemplateBox[{
+     TemplateBox[{"1", "2"}, "mvDownUp", DisplayFunction :> (StyleBox[
+        RowBox[{
+          AdjustmentBox[#, BoxBaselineShift -> 1], 
+          StringReplace[",", $CellContext`rules], 
+          AdjustmentBox[#2, BoxBaselineShift -> 1]}], FontSize -> Small, 
+        FontTracking -> StringReplace["Condensed", $CellContext`rules], 
+        AutoSpacing -> False]& ), InterpretationFunction :> (ReleaseHold[
+        RowBox[{
+          StringReplace["mvDownUp", $CellContext`rules], 
+          StringReplace["@@", $CellContext`rules], 
+          MakeExpression[{
+            Take[
+             ReplaceAll[{
+               SlotSequence[1]}, {TemplateArgBox[
+                 Pattern[GeometricAlgebra`p`arg, 
+                  Blank[]], 
+                 Blank[Integer]] :> GeometricAlgebra`p`arg}], 
+             Length[{1, 2}]], 
+            Take[
+             ReplaceAll[{
+               SlotSequence[1]}, {TemplateArgBox[
+                 Pattern[GeometricAlgebra`p`arg, 
+                  Blank[]], 
+                 Blank[Integer]] :> GeometricAlgebra`p`arg}], {
+             Length[{1, 2}] + 1, 
+              Length[{1, 2}]}]}, StandardForm]}]]& ), SyntaxForm -> "fish", 
+      Tooltip -> "mvDownUp[{1, 2}, {}]"], 
+     TemplateBox[{"2", "0", "0"}, "Cl", DisplayFunction -> (SubscriptBox[
+        StyleBox[
+         StringReplace["Cl", $CellContext`rules], {
+         FontColor -> RGBColor[0., 0., 1.]}], 
+        RowBox[{#, 
+          StringReplace[",", $CellContext`rules], #2}]]& ), Tooltip -> None]},
+    
+    "\[DoubleStruckE]",
+    DisplayFunction:>(StyleBox[
+      RowBox[{
+        StyleBox[
+         StringReplace["\[DoubleStruckE]", $CellContext`rules], FontColor -> 
+         RGBColor[0., 0., 1.]], #}], AutoSpacing -> False, FontTracking -> 
+      StringReplace["Condensed", $CellContext`rules]]& ),
+    InterpretationFunction:>(RowBox[{
+       StringReplace["\[DoubleStruckE]", $CellContext`rules], 
+       StringReplace["[", $CellContext`rules], #, 
+       StringReplace[",", $CellContext`rules], #2, 
+       StringReplace["]", $CellContext`rules]}]& ),
+    SyntaxForm->"fish",
+    Tooltip->"Cl[2, 0, 0]"]}]}]], "Output",
+ CellChangeTimes->{4.004520420850507*^9},
+ CellLabel->"",
+ CellID->1988306018,ExpressionUUID->"e09fcf0e-76f7-4f47-a0b1-9ad835f259fd"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Scope", "Subsection",
+ CellID->1945649840,ExpressionUUID->"6259ff35-f5d5-411e-86bf-d890a98dbc85"],
+
+Cell["A field in coordinates:", "Text",
+ CellID->1434601490,ExpressionUUID->"f22455e4-ea40-4eef-9a7d-3e59e0c3f257"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"gaSegmentIntegrate", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"x1", "^", "2"}], " ", "+", " ", 
+    RowBox[{"x2", " ", 
+     RowBox[{"\[DoubleStruckE]", "[", 
+      RowBox[{"1", ",", " ", "2"}], "]"}]}]}], ",", " ", "0", ",", " ", 
+   RowBox[{
+    RowBox[{"3", " ", 
+     RowBox[{"\[DoubleStruckE]", "[", "1", "]"}]}], " ", "+", " ", 
+    RowBox[{"\[DoubleStruckE]", "[", "2", "]"}]}], ",", " ", 
+   RowBox[{"\"\<Coordinates\>\"", " ", "->", " ", 
+    RowBox[{"{", 
+     RowBox[{"x1", ",", " ", "x2"}], "}"}]}]}], "]"}]], "Input",
+ CellLabel->" In[6]:=",
+ CellID->2135675410,ExpressionUUID->"55429da9-ee9c-48a6-8021-58a31ec5f692"],
+
+Cell[BoxData[
+ RowBox[{
+  FractionBox[
+   RowBox[{"19", " ", 
+    TemplateBox[{
+      TemplateBox[{"1"}, "mvDownUp", DisplayFunction :> (StyleBox[
+         RowBox[{
+           AdjustmentBox[#, BoxBaselineShift -> 1]}], FontSize -> Small, 
+         FontTracking -> StringReplace["Condensed", $CellContext`rules], 
+         AutoSpacing -> False]& ), InterpretationFunction :> (ReleaseHold[
+         RowBox[{
+           StringReplace["mvDownUp", $CellContext`rules], 
+           StringReplace["@@", $CellContext`rules], 
+           MakeExpression[{
+             Take[
+              ReplaceAll[{
+                SlotSequence[1]}, {TemplateArgBox[
+                  Pattern[GeometricAlgebra`p`arg, 
+                   Blank[]], 
+                  Blank[Integer]] :> GeometricAlgebra`p`arg}], 
+              Length[{1}]], 
+             Take[
+              ReplaceAll[{
+                SlotSequence[1]}, {TemplateArgBox[
+                  Pattern[GeometricAlgebra`p`arg, 
+                   Blank[]], 
+                  Blank[Integer]] :> GeometricAlgebra`p`arg}], {
+              Length[{1}] + 1, 
+               Length[{1}]}]}, StandardForm]}]]& ), SyntaxForm -> "fish", 
+       Tooltip -> "mvDownUp[{1}, {}]"], 
+      TemplateBox[{"2", "0", "0"}, "Cl", DisplayFunction -> (SubscriptBox[
+         StyleBox[
+          StringReplace["Cl", $CellContext`rules], {
+          FontColor -> RGBColor[0., 0., 1.]}], 
+         RowBox[{#, 
+           StringReplace[",", $CellContext`rules], #2}]]& ), Tooltip -> None]},
+     "\[DoubleStruckE]",
+     DisplayFunction:>(StyleBox[
+       RowBox[{
+         StyleBox[
+          StringReplace["\[DoubleStruckE]", $CellContext`rules], FontColor -> 
+          RGBColor[0., 0., 1.]], #}], AutoSpacing -> False, FontTracking -> 
+       StringReplace["Condensed", $CellContext`rules]]& ),
+     InterpretationFunction:>(RowBox[{
+        StringReplace["\[DoubleStruckE]", $CellContext`rules], 
+        StringReplace["[", $CellContext`rules], #, 
+        StringReplace[",", $CellContext`rules], #2, 
+        StringReplace["]", $CellContext`rules]}]& ),
+     SyntaxForm->"fish",
+     Tooltip->"Cl[2, 0, 0]"]}], "2"], "+", 
+  FractionBox[
+   RowBox[{"3", " ", 
+    TemplateBox[{
+      TemplateBox[{"2"}, "mvDownUp", DisplayFunction :> (StyleBox[
+         RowBox[{
+           AdjustmentBox[#, BoxBaselineShift -> 1]}], FontSize -> Small, 
+         FontTracking -> StringReplace["Condensed", $CellContext`rules], 
+         AutoSpacing -> False]& ), InterpretationFunction :> (ReleaseHold[
+         RowBox[{
+           StringReplace["mvDownUp", $CellContext`rules], 
+           StringReplace["@@", $CellContext`rules], 
+           MakeExpression[{
+             Take[
+              ReplaceAll[{
+                SlotSequence[1]}, {TemplateArgBox[
+                  Pattern[GeometricAlgebra`p`arg, 
+                   Blank[]], 
+                  Blank[Integer]] :> GeometricAlgebra`p`arg}], 
+              Length[{2}]], 
+             Take[
+              ReplaceAll[{
+                SlotSequence[1]}, {TemplateArgBox[
+                  Pattern[GeometricAlgebra`p`arg, 
+                   Blank[]], 
+                  Blank[Integer]] :> GeometricAlgebra`p`arg}], {
+              Length[{2}] + 1, 
+               Length[{2}]}]}, StandardForm]}]]& ), SyntaxForm -> "fish", 
+       Tooltip -> "mvDownUp[{2}, {}]"], 
+      TemplateBox[{"2", "0", "0"}, "Cl", DisplayFunction -> (SubscriptBox[
+         StyleBox[
+          StringReplace["Cl", $CellContext`rules], {
+          FontColor -> RGBColor[0., 0., 1.]}], 
+         RowBox[{#, 
+           StringReplace[",", $CellContext`rules], #2}]]& ), Tooltip -> None]},
+     "\[DoubleStruckE]",
+     DisplayFunction:>(StyleBox[
+       RowBox[{
+         StyleBox[
+          StringReplace["\[DoubleStruckE]", $CellContext`rules], FontColor -> 
+          RGBColor[0., 0., 1.]], #}], AutoSpacing -> False, FontTracking -> 
+       StringReplace["Condensed", $CellContext`rules]]& ),
+     InterpretationFunction:>(RowBox[{
+        StringReplace["\[DoubleStruckE]", $CellContext`rules], 
+        StringReplace["[", $CellContext`rules], #, 
+        StringReplace[",", $CellContext`rules], #2, 
+        StringReplace["]", $CellContext`rules]}]& ),
+     SyntaxForm->"fish",
+     Tooltip->"Cl[2, 0, 0]"]}], "2"]}]], "Output",
+ CellChangeTimes->{4.004520421061514*^9},
+ CellLabel->"",
+ CellID->789302376,ExpressionUUID->"5d521aa1-6c29-4476-8f1d-eaaceb467fd5"]
+}, Open  ]],
+
+Cell["\<\
+The measure on the right of the field and the outer product with it:\
+\>", "Text",
+ CellID->776176461,ExpressionUUID->"0613ede0-d999-4c73-8163-82aa8bb23b16"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"gaSegmentIntegrate", "[", 
+    RowBox[{
+     RowBox[{"\[DoubleStruckE]", "[", 
+      RowBox[{"1", ",", " ", "2"}], "]"}], ",", " ", "0", ",", " ", 
+     RowBox[{"\[DoubleStruckE]", "[", "1", "]"}]}], "]"}], ",", " ", 
+   RowBox[{"gaSegmentIntegrate", "[", 
+    RowBox[{
+     RowBox[{"\[DoubleStruckE]", "[", 
+      RowBox[{"1", ",", " ", "2"}], "]"}], ",", " ", "0", ",", " ", 
+     RowBox[{"\[DoubleStruckE]", "[", "1", "]"}], ",", " ", 
+     RowBox[{"\"\<Side\>\"", " ", "->", " ", "\"\<Right\>\""}]}], "]"}], ",", 
+   " ", 
+   RowBox[{"gaSegmentIntegrate", "[", 
+    RowBox[{
+     RowBox[{"\[DoubleStruckE]", "[", "2", "]"}], ",", " ", "0", ",", " ", 
+     RowBox[{"\[DoubleStruckE]", "[", "1", "]"}], ",", " ", 
+     RowBox[{"\"\<Side\>\"", " ", "->", " ", "\"\<Outer\>\""}]}], "]"}]}], 
+  "}"}]], "Input",
+ CellLabel->" In[7]:=",
+ CellID->1729073739,ExpressionUUID->"9e4cef5f-a4a5-4e23-a77c-6f9a9df62f84"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"-", 
+    TemplateBox[{
+      TemplateBox[{"2"}, "mvDownUp", DisplayFunction :> (StyleBox[
+         RowBox[{
+           AdjustmentBox[#, BoxBaselineShift -> 1]}], FontSize -> Small, 
+         FontTracking -> StringReplace["Condensed", $CellContext`rules], 
+         AutoSpacing -> False]& ), InterpretationFunction :> (ReleaseHold[
+         RowBox[{
+           StringReplace["mvDownUp", $CellContext`rules], 
+           StringReplace["@@", $CellContext`rules], 
+           MakeExpression[{
+             Take[
+              ReplaceAll[{
+                SlotSequence[1]}, {TemplateArgBox[
+                  Pattern[GeometricAlgebra`p`arg, 
+                   Blank[]], 
+                  Blank[Integer]] :> GeometricAlgebra`p`arg}], 
+              Length[{2}]], 
+             Take[
+              ReplaceAll[{
+                SlotSequence[1]}, {TemplateArgBox[
+                  Pattern[GeometricAlgebra`p`arg, 
+                   Blank[]], 
+                  Blank[Integer]] :> GeometricAlgebra`p`arg}], {
+              Length[{2}] + 1, 
+               Length[{2}]}]}, StandardForm]}]]& ), SyntaxForm -> "fish", 
+       Tooltip -> "mvDownUp[{2}, {}]"], 
+      TemplateBox[{"2", "0", "0"}, "Cl", DisplayFunction -> (SubscriptBox[
+         StyleBox[
+          StringReplace["Cl", $CellContext`rules], {
+          FontColor -> RGBColor[0., 0., 1.]}], 
+         RowBox[{#, 
+           StringReplace[",", $CellContext`rules], #2}]]& ), Tooltip -> None]},
+     "\[DoubleStruckE]",
+     DisplayFunction:>(StyleBox[
+       RowBox[{
+         StyleBox[
+          StringReplace["\[DoubleStruckE]", $CellContext`rules], FontColor -> 
+          RGBColor[0., 0., 1.]], #}], AutoSpacing -> False, FontTracking -> 
+       StringReplace["Condensed", $CellContext`rules]]& ),
+     InterpretationFunction:>(RowBox[{
+        StringReplace["\[DoubleStruckE]", $CellContext`rules], 
+        StringReplace["[", $CellContext`rules], #, 
+        StringReplace[",", $CellContext`rules], #2, 
+        StringReplace["]", $CellContext`rules]}]& ),
+     SyntaxForm->"fish",
+     Tooltip->"Cl[2, 0, 0]"]}], ",", 
+   TemplateBox[{
+     TemplateBox[{"2"}, "mvDownUp", DisplayFunction :> (StyleBox[
+        RowBox[{
+          AdjustmentBox[#, BoxBaselineShift -> 1]}], FontSize -> Small, 
+        FontTracking -> StringReplace["Condensed", $CellContext`rules], 
+        AutoSpacing -> False]& ), InterpretationFunction :> (ReleaseHold[
+        RowBox[{
+          StringReplace["mvDownUp", $CellContext`rules], 
+          StringReplace["@@", $CellContext`rules], 
+          MakeExpression[{
+            Take[
+             ReplaceAll[{
+               SlotSequence[1]}, {TemplateArgBox[
+                 Pattern[GeometricAlgebra`p`arg, 
+                  Blank[]], 
+                 Blank[Integer]] :> GeometricAlgebra`p`arg}], 
+             Length[{2}]], 
+            Take[
+             ReplaceAll[{
+               SlotSequence[1]}, {TemplateArgBox[
+                 Pattern[GeometricAlgebra`p`arg, 
+                  Blank[]], 
+                 Blank[Integer]] :> GeometricAlgebra`p`arg}], {
+             Length[{2}] + 1, 
+              Length[{2}]}]}, StandardForm]}]]& ), SyntaxForm -> "fish", 
+      Tooltip -> "mvDownUp[{2}, {}]"], 
+     TemplateBox[{"2", "0", "0"}, "Cl", DisplayFunction -> (SubscriptBox[
+        StyleBox[
+         StringReplace["Cl", $CellContext`rules], {
+         FontColor -> RGBColor[0., 0., 1.]}], 
+        RowBox[{#, 
+          StringReplace[",", $CellContext`rules], #2}]]& ), Tooltip -> None]},
+    
+    "\[DoubleStruckE]",
+    DisplayFunction:>(StyleBox[
+      RowBox[{
+        StyleBox[
+         StringReplace["\[DoubleStruckE]", $CellContext`rules], FontColor -> 
+         RGBColor[0., 0., 1.]], #}], AutoSpacing -> False, FontTracking -> 
+      StringReplace["Condensed", $CellContext`rules]]& ),
+    InterpretationFunction:>(RowBox[{
+       StringReplace["\[DoubleStruckE]", $CellContext`rules], 
+       StringReplace["[", $CellContext`rules], #, 
+       StringReplace[",", $CellContext`rules], #2, 
+       StringReplace["]", $CellContext`rules]}]& ),
+    SyntaxForm->"fish",
+    Tooltip->"Cl[2, 0, 0]"], ",", 
+   RowBox[{"-", 
+    TemplateBox[{
+      TemplateBox[{"1", "2"}, "mvDownUp", DisplayFunction :> (StyleBox[
+         RowBox[{
+           AdjustmentBox[#, BoxBaselineShift -> 1], 
+           StringReplace[",", $CellContext`rules], 
+           AdjustmentBox[#2, BoxBaselineShift -> 1]}], FontSize -> Small, 
+         FontTracking -> StringReplace["Condensed", $CellContext`rules], 
+         AutoSpacing -> False]& ), InterpretationFunction :> (ReleaseHold[
+         RowBox[{
+           StringReplace["mvDownUp", $CellContext`rules], 
+           StringReplace["@@", $CellContext`rules], 
+           MakeExpression[{
+             Take[
+              ReplaceAll[{
+                SlotSequence[1]}, {TemplateArgBox[
+                  Pattern[GeometricAlgebra`p`arg, 
+                   Blank[]], 
+                  Blank[Integer]] :> GeometricAlgebra`p`arg}], 
+              Length[{1, 2}]], 
+             Take[
+              ReplaceAll[{
+                SlotSequence[1]}, {TemplateArgBox[
+                  Pattern[GeometricAlgebra`p`arg, 
+                   Blank[]], 
+                  Blank[Integer]] :> GeometricAlgebra`p`arg}], {
+              Length[{1, 2}] + 1, 
+               Length[{1, 2}]}]}, StandardForm]}]]& ), SyntaxForm -> "fish", 
+       Tooltip -> "mvDownUp[{1, 2}, {}]"], 
+      TemplateBox[{"2", "0", "0"}, "Cl", DisplayFunction -> (SubscriptBox[
+         StyleBox[
+          StringReplace["Cl", $CellContext`rules], {
+          FontColor -> RGBColor[0., 0., 1.]}], 
+         RowBox[{#, 
+           StringReplace[",", $CellContext`rules], #2}]]& ), Tooltip -> None]},
+     "\[DoubleStruckE]",
+     DisplayFunction:>(StyleBox[
+       RowBox[{
+         StyleBox[
+          StringReplace["\[DoubleStruckE]", $CellContext`rules], FontColor -> 
+          RGBColor[0., 0., 1.]], #}], AutoSpacing -> False, FontTracking -> 
+       StringReplace["Condensed", $CellContext`rules]]& ),
+     InterpretationFunction:>(RowBox[{
+        StringReplace["\[DoubleStruckE]", $CellContext`rules], 
+        StringReplace["[", $CellContext`rules], #, 
+        StringReplace[",", $CellContext`rules], #2, 
+        StringReplace["]", $CellContext`rules]}]& ),
+     SyntaxForm->"fish",
+     Tooltip->"Cl[2, 0, 0]"]}]}], "}"}]], "Output",
+ CellChangeTimes->{4.0045204211362457`*^9},
+ CellLabel->"",
+ CellID->472997506,ExpressionUUID->"ae4e7e34-7791-4a0e-b17d-972f71811256"]
+}, Open  ]],
+
+Cell["Symbolic end points:", "Text",
+ CellID->17643787,ExpressionUUID->"8f742345-ebcb-4c1c-9b9b-ad9312839ea1"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"gaSegmentIntegrate", "[", 
+  RowBox[{
+   RowBox[{"Function", "[", 
+    RowBox[{"x", ",", " ", "x"}], "]"}], ",", " ", 
+   RowBox[{
+    RowBox[{"a1", " ", 
+     RowBox[{"\[DoubleStruckE]", "[", "1", "]"}]}], " ", "+", " ", 
+    RowBox[{"a2", " ", 
+     RowBox[{"\[DoubleStruckE]", "[", "2", "]"}]}]}], ",", " ", 
+   RowBox[{
+    RowBox[{"b1", " ", 
+     RowBox[{"\[DoubleStruckE]", "[", "1", "]"}]}], " ", "+", " ", 
+    RowBox[{"b2", " ", 
+     RowBox[{"\[DoubleStruckE]", "[", "2", "]"}]}]}]}], "]"}]], "Input",
+ CellLabel->" In[8]:=",
+ CellID->1981419629,ExpressionUUID->"86a9bfe8-1bf1-43e8-b030-12a108e4413b"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   FractionBox["1", "2"], " ", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"-", 
+      SuperscriptBox["a1", "2"]}], "-", 
+     SuperscriptBox["a2", "2"], "+", 
+     SuperscriptBox["b1", "2"], "+", 
+     SuperscriptBox["b2", "2"]}], ")"}]}], "+", 
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", "a2"}], " ", "b1"}], "+", 
+     RowBox[{"a1", " ", "b2"}]}], ")"}], " ", 
+   TemplateBox[{
+     TemplateBox[{"1", "2"}, "mvDownUp", DisplayFunction :> (StyleBox[
+        RowBox[{
+          AdjustmentBox[#, BoxBaselineShift -> 1], 
+          StringReplace[",", $CellContext`rules], 
+          AdjustmentBox[#2, BoxBaselineShift -> 1]}], FontSize -> Small, 
+        FontTracking -> StringReplace["Condensed", $CellContext`rules], 
+        AutoSpacing -> False]& ), InterpretationFunction :> (ReleaseHold[
+        RowBox[{
+          StringReplace["mvDownUp", $CellContext`rules], 
+          StringReplace["@@", $CellContext`rules], 
+          MakeExpression[{
+            Take[
+             ReplaceAll[{
+               SlotSequence[1]}, {TemplateArgBox[
+                 Pattern[GeometricAlgebra`p`arg, 
+                  Blank[]], 
+                 Blank[Integer]] :> GeometricAlgebra`p`arg}], 
+             Length[{1, 2}]], 
+            Take[
+             ReplaceAll[{
+               SlotSequence[1]}, {TemplateArgBox[
+                 Pattern[GeometricAlgebra`p`arg, 
+                  Blank[]], 
+                 Blank[Integer]] :> GeometricAlgebra`p`arg}], {
+             Length[{1, 2}] + 1, 
+              Length[{1, 2}]}]}, StandardForm]}]]& ), SyntaxForm -> "fish", 
+      Tooltip -> "mvDownUp[{1, 2}, {}]"], 
+     TemplateBox[{"2", "0", "0"}, "Cl", DisplayFunction -> (SubscriptBox[
+        StyleBox[
+         StringReplace["Cl", $CellContext`rules], {
+         FontColor -> RGBColor[0., 0., 1.]}], 
+        RowBox[{#, 
+          StringReplace[",", $CellContext`rules], #2}]]& ), Tooltip -> None]},
+    
+    "\[DoubleStruckE]",
+    DisplayFunction:>(StyleBox[
+      RowBox[{
+        StyleBox[
+         StringReplace["\[DoubleStruckE]", $CellContext`rules], FontColor -> 
+         RGBColor[0., 0., 1.]], #}], AutoSpacing -> False, FontTracking -> 
+      StringReplace["Condensed", $CellContext`rules]]& ),
+    InterpretationFunction:>(RowBox[{
+       StringReplace["\[DoubleStruckE]", $CellContext`rules], 
+       StringReplace["[", $CellContext`rules], #, 
+       StringReplace[",", $CellContext`rules], #2, 
+       StringReplace["]", $CellContext`rules]}]& ),
+    SyntaxForm->"fish",
+    Tooltip->"Cl[2, 0, 0]"]}]}]], "Output",
+ CellChangeTimes->{4.004520421295868*^9},
+ CellLabel->"",
+ CellID->1153980623,ExpressionUUID->"70f56782-3f8f-41b7-a552-e12002b90b0c"]
+}, Open  ]],
+
+Cell["Numerical integration of a field along a segment:", "Text",
+ CellID->1546149531,ExpressionUUID->"c51ffeef-8659-42d9-927b-ab376222bec1"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"gaSegmentIntegrate", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"Exp", "[", 
+     RowBox[{"-", 
+      RowBox[{"x1", "^", "2"}]}], "]"}], " ", 
+    RowBox[{"\[DoubleStruckE]", "[", "2", "]"}]}], ",", " ", "0", ",", " ", 
+   RowBox[{"\[DoubleStruckE]", "[", "1", "]"}], ",", " ", 
+   RowBox[{"\"\<Coordinates\>\"", " ", "->", " ", 
+    RowBox[{"{", 
+     RowBox[{"x1", ",", " ", "x2"}], "}"}]}], ",", " ", 
+   RowBox[{"\"\<Numeric\>\"", " ", "->", " ", "True"}]}], "]"}]], "Input",
+ CellLabel->" In[9]:=",
+ CellID->601699438,ExpressionUUID->"3e36fcb2-71b0-44aa-8dbb-d5c69587c582"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"-", "0.7468241328124279`"}], " ", 
+  TemplateBox[{
+    TemplateBox[{"1", "2"}, "mvDownUp", DisplayFunction :> (StyleBox[
+       RowBox[{
+         AdjustmentBox[#, BoxBaselineShift -> 1], 
+         StringReplace[",", $CellContext`rules], 
+         AdjustmentBox[#2, BoxBaselineShift -> 1]}], FontSize -> Small, 
+       FontTracking -> StringReplace["Condensed", $CellContext`rules], 
+       AutoSpacing -> False]& ), InterpretationFunction :> (ReleaseHold[
+       RowBox[{
+         StringReplace["mvDownUp", $CellContext`rules], 
+         StringReplace["@@", $CellContext`rules], 
+         MakeExpression[{
+           Take[
+            ReplaceAll[{
+              SlotSequence[1]}, {TemplateArgBox[
+                Pattern[GeometricAlgebra`p`arg, 
+                 Blank[]], 
+                Blank[Integer]] :> GeometricAlgebra`p`arg}], 
+            Length[{1, 2}]], 
+           Take[
+            ReplaceAll[{
+              SlotSequence[1]}, {TemplateArgBox[
+                Pattern[GeometricAlgebra`p`arg, 
+                 Blank[]], 
+                Blank[Integer]] :> GeometricAlgebra`p`arg}], {
+            Length[{1, 2}] + 1, 
+             Length[{1, 2}]}]}, StandardForm]}]]& ), SyntaxForm -> "fish", 
+     Tooltip -> "mvDownUp[{1, 2}, {}]"], 
+    TemplateBox[{"2", "0", "0"}, "Cl", DisplayFunction -> (SubscriptBox[
+       StyleBox[
+        StringReplace["Cl", $CellContext`rules], {
+        FontColor -> RGBColor[0., 0., 1.]}], 
+       RowBox[{#, 
+         StringReplace[",", $CellContext`rules], #2}]]& ), Tooltip -> None]},
+   "\[DoubleStruckE]",
+   DisplayFunction:>(StyleBox[
+     RowBox[{
+       StyleBox[
+        StringReplace["\[DoubleStruckE]", $CellContext`rules], FontColor -> 
+        RGBColor[0., 0., 1.]], #}], AutoSpacing -> False, FontTracking -> 
+     StringReplace["Condensed", $CellContext`rules]]& ),
+   InterpretationFunction:>(RowBox[{
+      StringReplace["\[DoubleStruckE]", $CellContext`rules], 
+      StringReplace["[", $CellContext`rules], #, 
+      StringReplace[",", $CellContext`rules], #2, 
+      StringReplace["]", $CellContext`rules]}]& ),
+   SyntaxForm->"fish",
+   Tooltip->"Cl[2, 0, 0]"]}]], "Output",
+ CellChangeTimes->{4.0045204213930264`*^9},
+ CellLabel->"",
+ CellID->180191577,ExpressionUUID->"a170350f-2b33-41a7-98eb-f0a5a3fc2c90"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Properties and Relations", "Subsection",
+ CellID->135179741,ExpressionUUID->"1739ffa7-7abf-4c4c-954b-9fbee372f577"],
+
+Cell["\<\
+Reversing the segment changes the sign of the directed integral, but not of \
+the integral with the scalar measure:\
+\>", "Text",
+ CellID->620483999,ExpressionUUID->"e9dbe9b5-b913-49f6-8e33-99388c775d91"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"gaSegmentIntegrate", "[", 
+     RowBox[{
+      RowBox[{"Function", "[", 
+       RowBox[{"x", ",", " ", "x"}], "]"}], ",", " ", 
+      RowBox[{"\[DoubleStruckE]", "[", "1", "]"}], ",", " ", 
+      RowBox[{"\[DoubleStruckE]", "[", "2", "]"}]}], "]"}], " ", "+", " ", 
+    RowBox[{"gaSegmentIntegrate", "[", 
+     RowBox[{
+      RowBox[{"Function", "[", 
+       RowBox[{"x", ",", " ", "x"}], "]"}], ",", " ", 
+      RowBox[{"\[DoubleStruckE]", "[", "2", "]"}], ",", " ", 
+      RowBox[{"\[DoubleStruckE]", "[", "1", "]"}]}], "]"}]}], ",", " ", 
+   RowBox[{
+    RowBox[{"gaSegmentIntegrate", "[", 
+     RowBox[{"1", ",", " ", 
+      RowBox[{"\[DoubleStruckE]", "[", "1", "]"}], ",", " ", 
+      RowBox[{"\[DoubleStruckE]", "[", "2", "]"}], ",", " ", 
+      RowBox[{"\"\<Side\>\"", " ", "->", " ", "\"\<Scalar\>\""}]}], "]"}], 
+    " ", "-", " ", 
+    RowBox[{"gaSegmentIntegrate", "[", 
+     RowBox[{"1", ",", " ", 
+      RowBox[{"\[DoubleStruckE]", "[", "2", "]"}], ",", " ", 
+      RowBox[{"\[DoubleStruckE]", "[", "1", "]"}], ",", " ", 
+      RowBox[{"\"\<Side\>\"", " ", "->", " ", "\"\<Scalar\>\""}]}], "]"}]}]}],
+   "}"}]], "Input",
+ CellLabel->" In[10]:=",
+ CellID->1454038930,ExpressionUUID->"0accf0f4-1684-4142-8b69-2c93541d4521"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"0", ",", "0"}], "}"}]], "Output",
+ CellChangeTimes->{4.004520421460658*^9},
+ CellLabel->"",
+ CellID->193301730,ExpressionUUID->"992f4fb7-d733-4c86-a7fd-7c720e80eec1"]
+}, Open  ]],
+
+Cell["\<\
+The integral is additive: with the middle point c of the segment from a to b \
+(the test gives True).\
+\>", "Text",
+ CellID->2093784039,ExpressionUUID->"f5080a57-79af-4315-8abb-e705612fe134"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"a", " ", "=", " ", 
+      RowBox[{"\[DoubleStruckE]", "[", "1", "]"}]}], ",", " ", 
+     RowBox[{"b", " ", "=", " ", 
+      RowBox[{
+       RowBox[{"3", " ", 
+        RowBox[{"\[DoubleStruckE]", "[", "1", "]"}]}], " ", "+", " ", 
+       RowBox[{"2", " ", 
+        RowBox[{"\[DoubleStruckE]", "[", "2", "]"}]}]}]}], ",", " ", 
+     RowBox[{"F", " ", "=", " ", 
+      RowBox[{"Function", "[", 
+       RowBox[{"x", ",", " ", 
+        RowBox[{"GeometricProduct", "[", 
+         RowBox[{"x", ",", " ", "x", ",", " ", "x"}], "]"}]}], "]"}]}]}], 
+    "}"}], ",", " ", 
+   RowBox[{"gaPossibleZeroQ", "[", 
+    RowBox[{
+     RowBox[{"gaSegmentIntegrate", "[", 
+      RowBox[{"F", ",", " ", "a", ",", " ", "b"}], "]"}], " ", "-", " ", 
+     RowBox[{"gaSegmentIntegrate", "[", 
+      RowBox[{"F", ",", " ", "a", ",", " ", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"a", " ", "+", " ", "b"}], ")"}], "/", "2"}]}], "]"}], " ", "-",
+      " ", 
+     RowBox[{"gaSegmentIntegrate", "[", 
+      RowBox[{"F", ",", " ", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"a", " ", "+", " ", "b"}], ")"}], "/", "2"}], ",", " ", 
+       "b"}], "]"}]}], "]"}]}], "]"}]], "Input",
+ CellLabel->" In[11]:=",
+ CellID->195188115,ExpressionUUID->"ccb5b396-0022-4f74-aca8-5fc5c25e93e3"],
+
+Cell[BoxData["True"], "Output",
+ CellChangeTimes->{4.0045204216313868`*^9},
+ CellLabel->"",
+ CellID->1667970708,ExpressionUUID->"bdcf2f96-b2f6-443c-a4d1-501b41db04fd"]
+}, Open  ]],
+
+Cell["\<\
+It is gaDirectedIntegrate with the parametrization x = a + t (b \[Minus] a):\
+\>", "Text",
+ CellID->1279022700,ExpressionUUID->"40419445-2407-4383-911f-d7f165398ba7"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"gaDirectedIntegrate", "[", 
+  RowBox[{
+   RowBox[{"Function", "[", 
+    RowBox[{"x", ",", " ", "x"}], "]"}], ",", " ", 
+   RowBox[{
+    RowBox[{"\[DoubleStruckE]", "[", "1", "]"}], " ", "+", " ", 
+    RowBox[{"t", " ", 
+     RowBox[{"(", 
+      RowBox[{"2", " ", 
+       RowBox[{"\[DoubleStruckE]", "[", "2", "]"}]}], ")"}]}]}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"t", ",", " ", "0", ",", " ", "1"}], "}"}]}], "]"}]], "Input",
+ CellLabel->" In[12]:=",
+ CellID->205284413,ExpressionUUID->"888949d7-800e-41e8-ad27-2ac1a2465ab3"],
+
+Cell[BoxData[
+ RowBox[{"2", "+", 
+  RowBox[{"2", " ", 
+   TemplateBox[{
+     TemplateBox[{"1", "2"}, "mvDownUp", DisplayFunction :> (StyleBox[
+        RowBox[{
+          AdjustmentBox[#, BoxBaselineShift -> 1], 
+          StringReplace[",", $CellContext`rules], 
+          AdjustmentBox[#2, BoxBaselineShift -> 1]}], FontSize -> Small, 
+        FontTracking -> StringReplace["Condensed", $CellContext`rules], 
+        AutoSpacing -> False]& ), InterpretationFunction :> (ReleaseHold[
+        RowBox[{
+          StringReplace["mvDownUp", $CellContext`rules], 
+          StringReplace["@@", $CellContext`rules], 
+          MakeExpression[{
+            Take[
+             ReplaceAll[{
+               SlotSequence[1]}, {TemplateArgBox[
+                 Pattern[GeometricAlgebra`p`arg, 
+                  Blank[]], 
+                 Blank[Integer]] :> GeometricAlgebra`p`arg}], 
+             Length[{1, 2}]], 
+            Take[
+             ReplaceAll[{
+               SlotSequence[1]}, {TemplateArgBox[
+                 Pattern[GeometricAlgebra`p`arg, 
+                  Blank[]], 
+                 Blank[Integer]] :> GeometricAlgebra`p`arg}], {
+             Length[{1, 2}] + 1, 
+              Length[{1, 2}]}]}, StandardForm]}]]& ), SyntaxForm -> "fish", 
+      Tooltip -> "mvDownUp[{1, 2}, {}]"], 
+     TemplateBox[{"2", "0", "0"}, "Cl", DisplayFunction -> (SubscriptBox[
+        StyleBox[
+         StringReplace["Cl", $CellContext`rules], {
+         FontColor -> RGBColor[0., 0., 1.]}], 
+        RowBox[{#, 
+          StringReplace[",", $CellContext`rules], #2}]]& ), Tooltip -> None]},
+    
+    "\[DoubleStruckE]",
+    DisplayFunction:>(StyleBox[
+      RowBox[{
+        StyleBox[
+         StringReplace["\[DoubleStruckE]", $CellContext`rules], FontColor -> 
+         RGBColor[0., 0., 1.]], #}], AutoSpacing -> False, FontTracking -> 
+      StringReplace["Condensed", $CellContext`rules]]& ),
+    InterpretationFunction:>(RowBox[{
+       StringReplace["\[DoubleStruckE]", $CellContext`rules], 
+       StringReplace["[", $CellContext`rules], #, 
+       StringReplace[",", $CellContext`rules], #2, 
+       StringReplace["]", $CellContext`rules]}]& ),
+    SyntaxForm->"fish",
+    Tooltip->"Cl[2, 0, 0]"]}]}]], "Output",
+ CellChangeTimes->{4.004520421670816*^9},
+ CellLabel->"",
+ CellID->1001970958,ExpressionUUID->"7645e4bb-553f-41df-9010-3bc7ac05b8be"]
+}, Open  ]],
+
+Cell["\<\
+gaPolygonIntegrate adds the integrals along the sides of a broken line:\
+\>", "Text",
+ CellID->1551240301,ExpressionUUID->"53e59f95-52e8-4ac8-a26f-16c88c06d483"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"gaPolygonIntegrate", "[", 
+   RowBox[{
+    RowBox[{"Function", "[", 
+     RowBox[{"x", ",", " ", "x"}], "]"}], ",", " ", 
+    RowBox[{"{", 
+     RowBox[{"0", ",", " ", 
+      RowBox[{"\[DoubleStruckE]", "[", "1", "]"}], ",", " ", 
+      RowBox[{
+       RowBox[{"\[DoubleStruckE]", "[", "1", "]"}], " ", "+", " ", 
+       RowBox[{"\[DoubleStruckE]", "[", "2", "]"}]}]}], "}"}]}], "]"}], " ", "-",
+   " ", 
+  RowBox[{"gaSegmentIntegrate", "[", 
+   RowBox[{
+    RowBox[{"Function", "[", 
+     RowBox[{"x", ",", " ", "x"}], "]"}], ",", " ", "0", ",", " ", 
+    RowBox[{"\[DoubleStruckE]", "[", "1", "]"}]}], "]"}], " ", "-", " ", 
+  RowBox[{"gaSegmentIntegrate", "[", 
+   RowBox[{
+    RowBox[{"Function", "[", 
+     RowBox[{"x", ",", " ", "x"}], "]"}], ",", " ", 
+    RowBox[{"\[DoubleStruckE]", "[", "1", "]"}], ",", " ", 
+    RowBox[{
+     RowBox[{"\[DoubleStruckE]", "[", "1", "]"}], " ", "+", " ", 
+     RowBox[{"\[DoubleStruckE]", "[", "2", "]"}]}]}], "]"}]}]], "Input",
+ CellLabel->" In[13]:=",
+ CellID->38370508,ExpressionUUID->"95419231-58fe-4a06-b60d-17ecebedbdcb"],
+
+Cell[BoxData["0"], "Output",
+ CellChangeTimes->{4.0045204217687483`*^9},
+ CellLabel->"",
+ CellID->1451341393,ExpressionUUID->"31227573-4187-448c-bff9-e52e8a55b9d1"]
+}, Open  ]],
+
+Cell["\<\
+Any signature: in Cl(1,1) segments along vectors with the squares +9 and \
+\[Minus]9 both have the length 3.\
+\>", "Text",
+ CellID->1695250255,ExpressionUUID->"b42fecd0-f2fa-4b57-8bd2-eecfe4f16968"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"gaDefineOrthonormalBasis", "[", 
+   RowBox[{
+    RowBox[{"Cl", "[", 
+     RowBox[{"1", ",", " ", "1"}], "]"}], ",", " ", 
+    RowBox[{"Quiet", " ", "->", " ", "True"}]}], "]"}], ";"}]], "Input",
+ CellLabel->" In[14]:=",
+ CellID->62967679,ExpressionUUID->"ee5c872a-1d9e-43bc-a668-b05a2e20310c"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"gaSegmentIntegrate", "[", 
+    RowBox[{"1", ",", " ", "0", ",", " ", 
+     RowBox[{"3", " ", 
+      RowBox[{"\[DoubleStruckE]", "[", "1", "]"}]}], ",", " ", 
+     RowBox[{"\"\<Side\>\"", " ", "->", " ", "\"\<Scalar\>\""}]}], "]"}], ",",
+    " ", 
+   RowBox[{"gaSegmentIntegrate", "[", 
+    RowBox[{"1", ",", " ", "0", ",", " ", 
+     RowBox[{"3", " ", 
+      RowBox[{"\[DoubleStruckE]", "[", "2", "]"}]}], ",", " ", 
+     RowBox[{"\"\<Side\>\"", " ", "->", " ", "\"\<Scalar\>\""}]}], "]"}]}], 
+  "}"}]], "Input",
+ CellLabel->" In[15]:=",
+ CellID->2128169814,ExpressionUUID->"1d01ab04-f5c9-4216-9c20-29d4c9938f52"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"3", ",", "3"}], "}"}]], "Output",
+ CellChangeTimes->{4.004520421838537*^9},
+ CellLabel->"",
+ CellID->2123463592,ExpressionUUID->"60fc9a4b-413e-429a-8ecc-59c2adc94de9"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"gaDefineOrthonormalBasis", "[", 
+   RowBox[{
+    RowBox[{"Cl", "[", 
+     RowBox[{"2", ",", " ", "0"}], "]"}], ",", " ", 
+    RowBox[{"Quiet", " ", "->", " ", "True"}]}], "]"}], ";"}]], "Input",
+ CellLabel->" In[16]:=",
+ CellID->2135916402,ExpressionUUID->"54437b02-0890-4e13-9c47-69aa98529d73"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Possible Issues", "Subsection",
+ CellID->1595695690,ExpressionUUID->"c2cb5ecd-9009-4546-8cc9-e8be4337e029"],
+
+Cell["\<\
+The parameter of the segment is local, so a field that varies along the \
+segment must be a Function of the position vector or an expression in \
+coordinates with the option \"Coordinates\". Without the option the symbols \
+x1, x2 are constants:\
+\>", "Text",
+ CellID->490137004,ExpressionUUID->"3204a598-6e5e-4ffd-a7af-92197bba15f6"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"gaSegmentIntegrate", "[", 
+    RowBox[{"x1", ",", " ", "0", ",", " ", 
+     RowBox[{"2", " ", 
+      RowBox[{"\[DoubleStruckE]", "[", "1", "]"}]}]}], "]"}], ",", " ", 
+   RowBox[{"gaSegmentIntegrate", "[", 
+    RowBox[{"x1", ",", " ", "0", ",", " ", 
+     RowBox[{"2", " ", 
+      RowBox[{"\[DoubleStruckE]", "[", "1", "]"}]}], ",", " ", 
+     RowBox[{"\"\<Coordinates\>\"", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{"x1", ",", " ", "x2"}], "}"}]}]}], "]"}]}], "}"}]], "Input",
+ CellLabel->" In[17]:=",
+ CellID->796288884,ExpressionUUID->"1a9276de-a1a7-4d54-95c9-8fa0f2add93b"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"2", " ", "x1", " ", 
+    TemplateBox[{
+      TemplateBox[{"1"}, "mvDownUp", DisplayFunction :> (StyleBox[
+         RowBox[{
+           AdjustmentBox[#, BoxBaselineShift -> 1]}], FontSize -> Small, 
+         FontTracking -> StringReplace["Condensed", $CellContext`rules], 
+         AutoSpacing -> False]& ), InterpretationFunction :> (ReleaseHold[
+         RowBox[{
+           StringReplace["mvDownUp", $CellContext`rules], 
+           StringReplace["@@", $CellContext`rules], 
+           MakeExpression[{
+             Take[
+              ReplaceAll[{
+                SlotSequence[1]}, {TemplateArgBox[
+                  Pattern[GeometricAlgebra`p`arg, 
+                   Blank[]], 
+                  Blank[Integer]] :> GeometricAlgebra`p`arg}], 
+              Length[{1}]], 
+             Take[
+              ReplaceAll[{
+                SlotSequence[1]}, {TemplateArgBox[
+                  Pattern[GeometricAlgebra`p`arg, 
+                   Blank[]], 
+                  Blank[Integer]] :> GeometricAlgebra`p`arg}], {
+              Length[{1}] + 1, 
+               Length[{1}]}]}, StandardForm]}]]& ), SyntaxForm -> "fish", 
+       Tooltip -> "mvDownUp[{1}, {}]"], 
+      TemplateBox[{"2", "0", "0"}, "Cl", DisplayFunction -> (SubscriptBox[
+         StyleBox[
+          StringReplace["Cl", $CellContext`rules], {
+          FontColor -> RGBColor[0., 0., 1.]}], 
+         RowBox[{#, 
+           StringReplace[",", $CellContext`rules], #2}]]& ), Tooltip -> None]},
+     "\[DoubleStruckE]",
+     DisplayFunction:>(StyleBox[
+       RowBox[{
+         StyleBox[
+          StringReplace["\[DoubleStruckE]", $CellContext`rules], FontColor -> 
+          RGBColor[0., 0., 1.]], #}], AutoSpacing -> False, FontTracking -> 
+       StringReplace["Condensed", $CellContext`rules]]& ),
+     InterpretationFunction:>(RowBox[{
+        StringReplace["\[DoubleStruckE]", $CellContext`rules], 
+        StringReplace["[", $CellContext`rules], #, 
+        StringReplace[",", $CellContext`rules], #2, 
+        StringReplace["]", $CellContext`rules]}]& ),
+     SyntaxForm->"fish",
+     Tooltip->"Cl[2, 0, 0]"]}], ",", 
+   RowBox[{"2", " ", 
+    TemplateBox[{
+      TemplateBox[{"1"}, "mvDownUp", DisplayFunction :> (StyleBox[
+         RowBox[{
+           AdjustmentBox[#, BoxBaselineShift -> 1]}], FontSize -> Small, 
+         FontTracking -> StringReplace["Condensed", $CellContext`rules], 
+         AutoSpacing -> False]& ), InterpretationFunction :> (ReleaseHold[
+         RowBox[{
+           StringReplace["mvDownUp", $CellContext`rules], 
+           StringReplace["@@", $CellContext`rules], 
+           MakeExpression[{
+             Take[
+              ReplaceAll[{
+                SlotSequence[1]}, {TemplateArgBox[
+                  Pattern[GeometricAlgebra`p`arg, 
+                   Blank[]], 
+                  Blank[Integer]] :> GeometricAlgebra`p`arg}], 
+              Length[{1}]], 
+             Take[
+              ReplaceAll[{
+                SlotSequence[1]}, {TemplateArgBox[
+                  Pattern[GeometricAlgebra`p`arg, 
+                   Blank[]], 
+                  Blank[Integer]] :> GeometricAlgebra`p`arg}], {
+              Length[{1}] + 1, 
+               Length[{1}]}]}, StandardForm]}]]& ), SyntaxForm -> "fish", 
+       Tooltip -> "mvDownUp[{1}, {}]"], 
+      TemplateBox[{"2", "0", "0"}, "Cl", DisplayFunction -> (SubscriptBox[
+         StyleBox[
+          StringReplace["Cl", $CellContext`rules], {
+          FontColor -> RGBColor[0., 0., 1.]}], 
+         RowBox[{#, 
+           StringReplace[",", $CellContext`rules], #2}]]& ), Tooltip -> None]},
+     "\[DoubleStruckE]",
+     DisplayFunction:>(StyleBox[
+       RowBox[{
+         StyleBox[
+          StringReplace["\[DoubleStruckE]", $CellContext`rules], FontColor -> 
+          RGBColor[0., 0., 1.]], #}], AutoSpacing -> False, FontTracking -> 
+       StringReplace["Condensed", $CellContext`rules]]& ),
+     InterpretationFunction:>(RowBox[{
+        StringReplace["\[DoubleStruckE]", $CellContext`rules], 
+        StringReplace["[", $CellContext`rules], #, 
+        StringReplace[",", $CellContext`rules], #2, 
+        StringReplace["]", $CellContext`rules]}]& ),
+     SyntaxForm->"fish",
+     Tooltip->"Cl[2, 0, 0]"]}]}], "}"}]], "Output",
+ CellChangeTimes->{4.004520421983027*^9},
+ CellLabel->"",
+ CellID->1333565689,ExpressionUUID->"5e4054cb-2e0f-438a-91a5-c1efe527bed7"]
+}, Open  ]],
+
+Cell["The option values are checked by gaDirectedIntegrate:", "Text",
+ CellID->230878448,ExpressionUUID->"74b12e01-b980-429d-909a-55fc28f68219"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"gaSegmentIntegrate", "[", 
+  RowBox[{"1", ",", " ", "0", ",", " ", 
+   RowBox[{"\[DoubleStruckE]", "[", "1", "]"}], ",", " ", 
+   RowBox[{"\"\<Side\>\"", " ", "->", " ", "\"\<Middle\>\""}]}], 
+  "]"}]], "Input",
+ CellLabel->" In[18]:=",
+ CellID->1855156742,ExpressionUUID->"02df03a9-99e0-4191-8278-e530fa65b489"],
+
+Cell[BoxData[
+ RowBox[{
+  StyleBox[
+   RowBox[{"gaOptionCheck", "::", "invldopt"}], "MessageName"], " ", ":", 
+  "  ", "\<\"Option \\!\\(\\*RowBox[{\\\"\\\\\\\"Side\\\\\\\"\\\"}]\\) for \
+function \\!\\(\\*RowBox[{\\\"gaDirectedIntegrate\\\"}]\\) received invalid \
+value \\!\\(\\*RowBox[{\\\"\\\\\\\"Middle\\\\\\\"\\\"}]\\). Valid pattern is \
+\\!\\(\\*RowBox[{\\\"\\\\\\\"Side\\\\\\\"\\\"}]\\) -> \\!\\(\\*RowBox[{\\\"\\\
+\\\\\"\\\\\\\\\\\\\\\"Left\\\\\\\\\\\\\\\" | \
+\\\\\\\\\\\\\\\"Right\\\\\\\\\\\\\\\" | \\\\\\\\\\\\\\\"Inner\\\\\\\\\\\\\\\" \
+| \\\\\\\\\\\\\\\"InnerRight\\\\\\\\\\\\\\\" | \
+\\\\\\\\\\\\\\\"Outer\\\\\\\\\\\\\\\" | \
+\\\\\\\\\\\\\\\"OuterRight\\\\\\\\\\\\\\\" | \\\\\\\\\\\\\\\"Scalar\\\\\\\\\\\
+\\\\\" | {\\\\\\\\\\\\\\\"TwoSided\\\\\\\\\\\\\\\", \
+G}\\\\\\\"\\\"}]\\).\"\>"}]], "Message",
+ CellChangeTimes->{4.004520422013134*^9},
+ CellLabel->"During evaluation of  In[18]:=",
+ CellID->1367804173,ExpressionUUID->"b310771d-de4c-4dea-b03b-5f359c2bdcfc"],
+
+Cell[BoxData["$Failed"], "Output",
+ CellChangeTimes->{4.004520422040601*^9},
+ CellLabel->"",
+ CellID->2016348707,ExpressionUUID->"ecb13c20-45f0-441d-8fe7-10c8e8adabb3"]
+}, Open  ]],
+
+Cell["\<\
+With the option \"Coordinates\" the end points must be vectors:\
+\>", "Text",
+ CellID->269715268,ExpressionUUID->"a230835d-2819-401b-aa95-9b765360e743"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"gaSegmentIntegrate", "[", 
+  RowBox[{"x1", ",", " ", "1", ",", " ", 
+   RowBox[{"\[DoubleStruckE]", "[", "1", "]"}], ",", " ", 
+   RowBox[{"\"\<Coordinates\>\"", " ", "->", " ", 
+    RowBox[{"{", 
+     RowBox[{"x1", ",", " ", "x2"}], "}"}]}]}], "]"}]], "Input",
+ CellLabel->" In[19]:=",
+ CellID->1620126138,ExpressionUUID->"9a6b8423-a9ef-4df7-9bf8-85a38b4747a4"],
+
+Cell[BoxData[
+ RowBox[{
+  StyleBox[
+   RowBox[{"gaPositionCoordinates", "::", "vector"}], "MessageName"], " ", ":",
+   "  ", "\<\"The argument \\!\\(\\*RowBox[{\\\"1\\\"}]\\) is not a vector of \
+the algebra \\!\\(\\*TemplateBox[List[\\\"2\\\", \\\"0\\\", \\\"0\\\"], \
+\\\"Cl\\\", Rule[DisplayFunction, Function[SubscriptBox[StyleBox[\\\"Cl\\\", \
+List[Rule[FontColor, RGBColor[0.`, 0.`, 1.`]]]], RowBox[List[Slot[1], \\\",\\\
+\", Slot[2]]]]]], Rule[Tooltip, None]]\\).\"\>"}]], "Message",
+ CellChangeTimes->{4.004520422091531*^9},
+ CellLabel->"During evaluation of  In[19]:=",
+ CellID->1454684824,ExpressionUUID->"8de381d2-cdae-46db-87f4-f5260706d6c5"],
+
+Cell[BoxData["$Failed"], "Output",
+ CellChangeTimes->{4.004520422101906*^9},
+ CellLabel->"",
+ CellID->1775843772,ExpressionUUID->"ef56fc3a-7444-4dab-9a80-d42b0d992758"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Source & Additional Information", "Section",
+ Editable->True,
+ Deletable->True,
+ TaggingRules->{"TemplateGroupName" -> "Source & Additional Information"},
+ CellTags->{"Source & Additional Information", "TemplateSection"},
+ CellID->142580243,ExpressionUUID->"0d4d4824-53cd-40fd-aceb-30f79bf0add5"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Related Symbols",
+ Cell[BoxData[
+  PaneSelectorBox[{True->
+   TemplateBox[{"Related Symbols", 
+     Cell[
+      BoxData[
+       FrameBox[
+        Cell[
+        "List up to twenty documented, system-level Wolfram Language symbols \
+related to the function.", "MoreInfoText"], Background -> GrayLevel[0.95], 
+        FrameMargins -> 20, FrameStyle -> GrayLevel[0.9], RoundingRadius -> 5,
+         ImageSize -> {
+          Scaled[0.65], Automatic}]], "MoreInfoText", Deletable -> True, 
+      CellTags -> {"SectionMoreInfoRelatedSymbols"}, 
+      CellMargins -> {{66, 66}, {15, 15}}]},
+    "MoreInfoOpenerButtonTemplate"]}, Dynamic[
+    CurrentValue[
+     EvaluationNotebook[], {TaggingRules, 
+      StringReplace["ResourceCreateNotebook", $CellContext`rules]}]],
+   ImageSize->Automatic]],ExpressionUUID->
+  "15db2331-cfa3-4cb7-9aa1-6f5c338834db"]
+}], "Subsection",
+ Editable->True,
+ Deletable->True,
+ TaggingRules->{"TemplateGroupName" -> "Related Symbols"},
+ DefaultNewCellStyle->{"RelatedSymbol", FontFamily -> "Source Sans Pro"},
+ CellTags->{"Related Symbols", "TemplateCellGroup"},
+ CellID->313668442,ExpressionUUID->"9bf0f95e-00bd-4a10-a9ae-25f468801375"],
+
+Cell[TextData[{
+ ButtonBox["gaPolygonIntegrate",
+  BaseStyle->"Hyperlink",
+  ButtonData->{"gaPolygonIntegrate.nb", None},
+  ButtonNote->"gaPolygonIntegrate"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ ButtonBox["gaDirectedIntegrate",
+  BaseStyle->"Hyperlink",
+  ButtonData->{"gaDirectedIntegrate.nb", None},
+  ButtonNote->"gaDirectedIntegrate"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ ButtonBox["gaDirectedMeasure",
+  BaseStyle->"Hyperlink",
+  ButtonData->{"gaDirectedMeasure.nb", None},
+  ButtonNote->"gaDirectedMeasure"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ ButtonBox["gaMVIntegrate",
+  BaseStyle->"Hyperlink",
+  ButtonData->{"gaMVIntegrate.nb", None},
+  ButtonNote->"gaMVIntegrate"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ ButtonBox["gaPositionCoordinates",
+  BaseStyle->"Hyperlink",
+  ButtonData->{"gaPositionCoordinates.nb", None},
+  ButtonNote->"gaPositionCoordinates"]
+}], "Text",
+ CellID->1418292330,ExpressionUUID->"98d33e8f-9a83-466c-b9ac-4d270c5ae92e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Usage examples", "Subsection",
+ CellTags->
+  "UsageExamples",ExpressionUUID->"505e3938-2443-44b8-a623-742bdf5aa963"],
+
+Cell[TextData[{
+ "Example notebooks: ",
+ ButtonBox["18 Integration: Line integrals",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    FrontEnd`FileName[{
+      ParentDirectory[], "Examples_AI"}, "18_Integration.nb", 
+     CharacterEncoding -> "UTF-8"], "Ex18-3.3"},
+  ButtonNote->"Examples_AI/18_Integration.nb (Ex18-3.3)"]
+}], "Text",
+ CellTags->
+  "UsageExamples",ExpressionUUID->"7fa8ef2b-c660-47cd-ad26-4b70f1b5c751"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{1100.25, 800.25},
+WindowMargins->{{Automatic, -249.75}, {-99.75, Automatic}},
+Visible->True,
+TaggingRules-><|"SlideshowSettings" -> <|"Toolbar" -> True|>|>,
+CreateCellID->True,
+InputAutoReplacements->{
+ "gaDD" -> "\[DoubleStruckCapitalD]", "e" -> "\[DoubleStruckE]", "ee" -> 
+  "\[DoubleStruckF]"},
+FrontEndVersion->"14.3 for Linux x86 (64-bit) (July 8, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"ce147aa5-8c05-47c7-8a08-09605819735f"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{
+ "Name"->{
+  Cell[576, 22, 668, 13, 70, "Title",ExpressionUUID->"71c2d8b5-e07b-415f-9995-244bc8194a96",
+   CellTags->{"Name", "TabNext", "TemplateCell", "Title"},
+   CellID->1964559440]},
+ "TabNext"->{
+  Cell[576, 22, 668, 13, 70, "Title",ExpressionUUID->"71c2d8b5-e07b-415f-9995-244bc8194a96",
+   CellTags->{"Name", "TabNext", "TemplateCell", "Title"},
+   CellID->1964559440],
+  Cell[1247, 37, 883, 19, 70, "Text",ExpressionUUID->"cdce95a4-6d9e-4eb0-8b7a-b3a8683c8586",
+   CellTags->{"DefaultContent", "Description", "TabNext", "TemplateCell"},
+   CellID->584055651],
+  Cell[4947, 129, 288, 6, 70, "UsageInputs",ExpressionUUID->"46d9957f-cbb4-48ca-8501-cd5589a8ca77",
+   CellTags->{"DefaultContent", "TabNext"},
+   CellID->852339492],
+  Cell[5238, 137, 297, 6, 70, "UsageDescription",ExpressionUUID->"2ccde363-ed7b-4645-abb4-4c5daf483a45",
+   CellTags->{"DefaultContent", "TabNext"},
+   CellID->1958604297],
+  Cell[7141, 183, 381, 8, 70, "Notes",ExpressionUUID->"7e3cd2c4-d9e8-493f-ad71-b66b8f9367bb",
+   CellTags->"TabNext",
+   CellID->1972467418],
+  Cell[7525, 193, 351, 8, 70, "Notes",ExpressionUUID->"4e3531f2-8a5f-41ba-b328-cd69a11dabcb",
+   CellTags->"TabNext",
+   CellID->258984022],
+  Cell[7879, 203, 461, 9, 70, "Notes",ExpressionUUID->"d78a5ff3-d6c0-4dfa-af5a-4283bb59fe93",
+   CellTags->"TabNext",
+   CellID->1356052186],
+  Cell[8343, 214, 250, 7, 70, "Notes",ExpressionUUID->"2bebaeaf-4284-4cc2-b7d7-01bb5572a623",
+   CellTags->"TabNext",
+   CellID->906831455],
+  Cell[8596, 223, 287, 7, 70, "Notes",ExpressionUUID->"4dad2d38-6f93-4a6a-8f5b-88fe1caef47d",
+   CellTags->"TabNext",
+   CellID->1489965841],
+  Cell[16113, 392, 734, 15, 70, "Text",ExpressionUUID->"17064f7b-4faf-4dba-be6d-40da698ed6d0",
+   CellTags->{"DefaultContent", "Description", "TabNext", "TemplateCell"},
+   CellID->2089799306]},
+ "TemplateCell"->{
+  Cell[576, 22, 668, 13, 70, "Title",ExpressionUUID->"71c2d8b5-e07b-415f-9995-244bc8194a96",
+   CellTags->{"Name", "TabNext", "TemplateCell", "Title"},
+   CellID->1964559440],
+  Cell[1247, 37, 883, 19, 70, "Text",ExpressionUUID->"cdce95a4-6d9e-4eb0-8b7a-b3a8683c8586",
+   CellTags->{"DefaultContent", "Description", "TabNext", "TemplateCell"},
+   CellID->584055651],
+  Cell[16113, 392, 734, 15, 70, "Text",ExpressionUUID->"17064f7b-4faf-4dba-be6d-40da698ed6d0",
+   CellTags->{"DefaultContent", "Description", "TabNext", "TemplateCell"},
+   CellID->2089799306]},
+ "Title"->{
+  Cell[576, 22, 668, 13, 70, "Title",ExpressionUUID->"71c2d8b5-e07b-415f-9995-244bc8194a96",
+   CellTags->{"Name", "TabNext", "TemplateCell", "Title"},
+   CellID->1964559440]},
+ "DefaultContent"->{
+  Cell[1247, 37, 883, 19, 70, "Text",ExpressionUUID->"cdce95a4-6d9e-4eb0-8b7a-b3a8683c8586",
+   CellTags->{"DefaultContent", "Description", "TabNext", "TemplateCell"},
+   CellID->584055651],
+  Cell[4947, 129, 288, 6, 70, "UsageInputs",ExpressionUUID->"46d9957f-cbb4-48ca-8501-cd5589a8ca77",
+   CellTags->{"DefaultContent", "TabNext"},
+   CellID->852339492],
+  Cell[5238, 137, 297, 6, 70, "UsageDescription",ExpressionUUID->"2ccde363-ed7b-4645-abb4-4c5daf483a45",
+   CellTags->{"DefaultContent", "TabNext"},
+   CellID->1958604297],
+  Cell[16113, 392, 734, 15, 70, "Text",ExpressionUUID->"17064f7b-4faf-4dba-be6d-40da698ed6d0",
+   CellTags->{"DefaultContent", "Description", "TabNext", "TemplateCell"},
+   CellID->2089799306]},
+ "Description"->{
+  Cell[1247, 37, 883, 19, 70, "Text",ExpressionUUID->"cdce95a4-6d9e-4eb0-8b7a-b3a8683c8586",
+   CellTags->{"DefaultContent", "Description", "TabNext", "TemplateCell"},
+   CellID->584055651],
+  Cell[16113, 392, 734, 15, 70, "Text",ExpressionUUID->"17064f7b-4faf-4dba-be6d-40da698ed6d0",
+   CellTags->{"DefaultContent", "Description", "TabNext", "TemplateCell"},
+   CellID->2089799306]},
+ "Documentation"->{
+  Cell[2155, 60, 231, 4, 70, "Section",ExpressionUUID->"1e55a019-bfa6-44c5-8e98-0a5c14ede59d",
+   CellTags->{"Documentation", "TemplateSection"},
+   CellID->301243760]},
+ "TemplateSection"->{
+  Cell[2155, 60, 231, 4, 70, "Section",ExpressionUUID->"1e55a019-bfa6-44c5-8e98-0a5c14ede59d",
+   CellTags->{"Documentation", "TemplateSection"},
+   CellID->301243760],
+  Cell[65344, 1650, 302, 5, 70, "Section",ExpressionUUID->"0d4d4824-53cd-40fd-aceb-30f79bf0add5",
+   CellTags->{"Source & Additional Information", "TemplateSection"},
+   CellID->142580243]},
+ "TemplateCellGroup"->{
+  Cell[2411, 68, 2533, 59, 70, "Subsection",ExpressionUUID->"900781e5-770a-4363-ba38-60d667c1bc08",
+   CellTags->{"TemplateCellGroup", "Usage"},
+   CellID->1221818116],
+  Cell[5572, 148, 1566, 33, 70, "Subsection",ExpressionUUID->"6b950db0-9720-4fe0-ac6e-c5f891ea9009",
+   CellTags->{"Details & Options", "Notes", "TemplateCellGroup"},
+   CellID->1722187764],
+  Cell[8932, 236, 7178, 154, 70, "Section",ExpressionUUID->"dc95ce08-0f93-40c1-b293-92a11aa3ceb7",
+   CellTags->{"Examples", "TemplateCellGroup"},
+   CellID->659211026],
+  Cell[65671, 1659, 1177, 28, 70, "Subsection",ExpressionUUID->"9bf0f95e-00bd-4a10-a9ae-25f468801375",
+   CellTags->{"Related Symbols", "TemplateCellGroup"},
+   CellID->313668442]},
+ "Usage"->{
+  Cell[2411, 68, 2533, 59, 70, "Subsection",ExpressionUUID->"900781e5-770a-4363-ba38-60d667c1bc08",
+   CellTags->{"TemplateCellGroup", "Usage"},
+   CellID->1221818116]},
+ "Details & Options"->{
+  Cell[5572, 148, 1566, 33, 70, "Subsection",ExpressionUUID->"6b950db0-9720-4fe0-ac6e-c5f891ea9009",
+   CellTags->{"Details & Options", "Notes", "TemplateCellGroup"},
+   CellID->1722187764]},
+ "Notes"->{
+  Cell[5572, 148, 1566, 33, 70, "Subsection",ExpressionUUID->"6b950db0-9720-4fe0-ac6e-c5f891ea9009",
+   CellTags->{"Details & Options", "Notes", "TemplateCellGroup"},
+   CellID->1722187764]},
+ "Examples"->{
+  Cell[8932, 236, 7178, 154, 70, "Section",ExpressionUUID->"dc95ce08-0f93-40c1-b293-92a11aa3ceb7",
+   CellTags->{"Examples", "TemplateCellGroup"},
+   CellID->659211026]},
+ "Source & Additional Information"->{
+  Cell[65344, 1650, 302, 5, 70, "Section",ExpressionUUID->"0d4d4824-53cd-40fd-aceb-30f79bf0add5",
+   CellTags->{"Source & Additional Information", "TemplateSection"},
+   CellID->142580243]},
+ "Related Symbols"->{
+  Cell[65671, 1659, 1177, 28, 70, "Subsection",ExpressionUUID->"9bf0f95e-00bd-4a10-a9ae-25f468801375",
+   CellTags->{"Related Symbols", "TemplateCellGroup"},
+   CellID->313668442]},
+ "UsageExamples"->{
+  Cell[67939, 1720, 122, 2, 70, "Subsection",ExpressionUUID->"505e3938-2443-44b8-a623-742bdf5aa963",
+   CellTags->"UsageExamples"],
+  Cell[68064, 1724, 418, 11, 70, "Text",ExpressionUUID->"7fa8ef2b-c660-47cd-ad26-4b70f1b5c751",
+   CellTags->"UsageExamples"]}
+ }
+*)
+(*CellTagsIndex
+CellTagsIndex->{
+ {"Name", 69094, 1757},
+ {"TabNext", 69285, 1761},
+ {"TemplateCell", 70914, 1792},
+ {"Title", 71488, 1802},
+ {"DefaultContent", 71686, 1806},
+ {"Description", 72430, 1819},
+ {"Documentation", 72836, 1826},
+ {"TemplateSection", 73028, 1830},
+ {"TemplateCellGroup", 73412, 1837},
+ {"Usage", 74136, 1850},
+ {"Details & Options", 74330, 1854},
+ {"Notes", 74534, 1858},
+ {"Examples", 74741, 1862},
+ {"Source & Additional Information", 74950, 1866},
+ {"Related Symbols", 75163, 1870},
+ {"UsageExamples", 75365, 1874}
+ }
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 668, 13, 70, "Title",ExpressionUUID->"71c2d8b5-e07b-415f-9995-244bc8194a96",
+ CellTags->{"Name", "TabNext", "TemplateCell", "Title"},
+ CellID->1964559440],
+Cell[1247, 37, 883, 19, 70, "Text",ExpressionUUID->"cdce95a4-6d9e-4eb0-8b7a-b3a8683c8586",
+ CellTags->{"DefaultContent", "Description", "TabNext", "TemplateCell"},
+ CellID->584055651],
+Cell[CellGroupData[{
+Cell[2155, 60, 231, 4, 70, "Section",ExpressionUUID->"1e55a019-bfa6-44c5-8e98-0a5c14ede59d",
+ CellTags->{"Documentation", "TemplateSection"},
+ CellID->301243760],
+Cell[CellGroupData[{
+Cell[2411, 68, 2533, 59, 70, "Subsection",ExpressionUUID->"900781e5-770a-4363-ba38-60d667c1bc08",
+ CellTags->{"TemplateCellGroup", "Usage"},
+ CellID->1221818116],
+Cell[4947, 129, 288, 6, 70, "UsageInputs",ExpressionUUID->"46d9957f-cbb4-48ca-8501-cd5589a8ca77",
+ CellTags->{"DefaultContent", "TabNext"},
+ CellID->852339492],
+Cell[5238, 137, 297, 6, 70, "UsageDescription",ExpressionUUID->"2ccde363-ed7b-4645-abb4-4c5daf483a45",
+ CellTags->{"DefaultContent", "TabNext"},
+ CellID->1958604297]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5572, 148, 1566, 33, 70, "Subsection",ExpressionUUID->"6b950db0-9720-4fe0-ac6e-c5f891ea9009",
+ CellTags->{"Details & Options", "Notes", "TemplateCellGroup"},
+ CellID->1722187764],
+Cell[7141, 183, 381, 8, 70, "Notes",ExpressionUUID->"7e3cd2c4-d9e8-493f-ad71-b66b8f9367bb",
+ CellTags->"TabNext",
+ CellID->1972467418],
+Cell[7525, 193, 351, 8, 70, "Notes",ExpressionUUID->"4e3531f2-8a5f-41ba-b328-cd69a11dabcb",
+ CellTags->"TabNext",
+ CellID->258984022],
+Cell[7879, 203, 461, 9, 70, "Notes",ExpressionUUID->"d78a5ff3-d6c0-4dfa-af5a-4283bb59fe93",
+ CellTags->"TabNext",
+ CellID->1356052186],
+Cell[8343, 214, 250, 7, 70, "Notes",ExpressionUUID->"2bebaeaf-4284-4cc2-b7d7-01bb5572a623",
+ CellTags->"TabNext",
+ CellID->906831455],
+Cell[8596, 223, 287, 7, 70, "Notes",ExpressionUUID->"4dad2d38-6f93-4a6a-8f5b-88fe1caef47d",
+ CellTags->"TabNext",
+ CellID->1489965841]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[8932, 236, 7178, 154, 70, "Section",ExpressionUUID->"dc95ce08-0f93-40c1-b293-92a11aa3ceb7",
+ CellTags->{"Examples", "TemplateCellGroup"},
+ CellID->659211026],
+Cell[16113, 392, 734, 15, 70, "Text",ExpressionUUID->"17064f7b-4faf-4dba-be6d-40da698ed6d0",
+ CellTags->{"DefaultContent", "Description", "TabNext", "TemplateCell"},
+ CellID->2089799306],
+Cell[16850, 409, 636, 17, 70, "Input",ExpressionUUID->"a25d48ed-5d50-45a1-a5ed-34b96f446069",
+ CellID->440666147],
+Cell[CellGroupData[{
+Cell[17511, 430, 112, 1, 70, "Subsection",ExpressionUUID->"62eba7d7-3dc2-413a-95e0-d0567bd30e9a",
+ CellID->1532728010],
+Cell[17626, 433, 220, 4, 70, "Text",ExpressionUUID->"bdb2ce67-2191-40cc-83ad-31b213dbe713",
+ CellID->509450838],
+Cell[17849, 439, 328, 8, 70, "Input",ExpressionUUID->"0ac0bb03-b111-4941-919e-9290b5a376a6",
+ CellID->807856130],
+Cell[18180, 449, 146, 1, 70, "Text",ExpressionUUID->"512c4d2e-4163-4b7a-baaa-49488f5be46a",
+ CellID->782666406],
+Cell[CellGroupData[{
+Cell[18351, 454, 327, 7, 70, "Input",ExpressionUUID->"5f315af8-4286-49ae-ad63-4c6e437ecaad",
+ CellID->1365019738],
+Cell[18681, 463, 4267, 100, 70, "Output",ExpressionUUID->"ed67fad1-2d6f-43e3-af70-2c4df37d010b",
+ CellID->2086610131]
+}, Open  ]],
+Cell[22963, 566, 118, 1, 70, "Text",ExpressionUUID->"1a1ef3fe-0183-49db-963d-326f8d14e8f8",
+ CellID->1620910032],
+Cell[CellGroupData[{
+Cell[23106, 571, 511, 12, 70, "Input",ExpressionUUID->"231e239e-6c03-4d3e-b042-b3c7cc643898",
+ CellID->1389247689],
+Cell[23620, 585, 162, 3, 70, "Output",ExpressionUUID->"1b6172af-2930-42af-802c-df3a5114f1fe",
+ CellID->1970425699]
+}, Open  ]],
+Cell[23797, 591, 237, 4, 70, "Text",ExpressionUUID->"98c517a3-edfb-4b1e-a6a4-b43aebae8d58",
+ CellID->434907149],
+Cell[CellGroupData[{
+Cell[24059, 599, 472, 11, 70, "Input",ExpressionUUID->"d297ebb5-cb93-448d-897d-1602ef00b15c",
+ CellID->43953174],
+Cell[24534, 612, 2349, 54, 70, "Output",ExpressionUUID->"e09fcf0e-76f7-4f47-a0b1-9ad835f259fd",
+ CellID->1988306018]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[26932, 672, 103, 1, 70, "Subsection",ExpressionUUID->"6259ff35-f5d5-411e-86bf-d890a98dbc85",
+ CellID->1945649840],
+Cell[27038, 675, 115, 1, 70, "Text",ExpressionUUID->"f22455e4-ea40-4eef-9a7d-3e59e0c3f257",
+ CellID->1434601490],
+Cell[CellGroupData[{
+Cell[27178, 680, 654, 16, 70, "Input",ExpressionUUID->"55429da9-ee9c-48a6-8021-58a31ec5f692",
+ CellID->2135675410],
+Cell[27835, 698, 4398, 100, 70, "Output",ExpressionUUID->"5d521aa1-6c29-4476-8f1d-eaaceb467fd5",
+ CellID->789302376]
+}, Open  ]],
+Cell[32248, 801, 167, 3, 70, "Text",ExpressionUUID->"0613ede0-d999-4c73-8163-82aa8bb23b16",
+ CellID->776176461],
+Cell[CellGroupData[{
+Cell[32440, 808, 962, 22, 70, "Input",ExpressionUUID->"9e4cef5f-a4a5-4e23-a77c-6f9a9df62f84",
+ CellID->1729073739],
+Cell[33405, 832, 6524, 148, 70, "Output",ExpressionUUID->"ae4e7e34-7791-4a0e-b17d-972f71811256",
+ CellID->472997506]
+}, Open  ]],
+Cell[39944, 983, 110, 1, 70, "Text",ExpressionUUID->"8f742345-ebcb-4c1c-9b9b-ad9312839ea1",
+ CellID->17643787],
+Cell[CellGroupData[{
+Cell[40079, 988, 636, 16, 70, "Input",ExpressionUUID->"86a9bfe8-1bf1-43e8-b030-12a108e4413b",
+ CellID->1981419629],
+Cell[40718, 1006, 2724, 68, 70, "Output",ExpressionUUID->"70f56782-3f8f-41b7-a552-e12002b90b0c",
+ CellID->1153980623]
+}, Open  ]],
+Cell[43457, 1077, 141, 1, 70, "Text",ExpressionUUID->"c51ffeef-8659-42d9-927b-ab376222bec1",
+ CellID->1546149531],
+Cell[CellGroupData[{
+Cell[43623, 1082, 600, 14, 70, "Input",ExpressionUUID->"3e36fcb2-71b0-44aa-8dbb-d5c69587c582",
+ CellID->601699438],
+Cell[44226, 1098, 2310, 53, 70, "Output",ExpressionUUID->"a170350f-2b33-41a7-98eb-f0a5a3fc2c90",
+ CellID->180191577]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[46585, 1157, 121, 1, 70, "Subsection",ExpressionUUID->"1739ffa7-7abf-4c4c-954b-9fbee372f577",
+ CellID->135179741],
+Cell[46709, 1160, 214, 4, 70, "Text",ExpressionUUID->"e9dbe9b5-b913-49f6-8e33-99388c775d91",
+ CellID->620483999],
+Cell[CellGroupData[{
+Cell[46948, 1168, 1300, 30, 70, "Input",ExpressionUUID->"0accf0f4-1684-4142-8b69-2c93541d4521",
+ CellID->1454038930],
+Cell[48251, 1200, 206, 5, 70, "Output",ExpressionUUID->"992f4fb7-d733-4c86-a7fd-7c720e80eec1",
+ CellID->193301730]
+}, Open  ]],
+Cell[48472, 1208, 201, 4, 70, "Text",ExpressionUUID->"f5080a57-79af-4315-8abb-e705612fe134",
+ CellID->2093784039],
+Cell[CellGroupData[{
+Cell[48698, 1216, 1367, 36, 70, "Input",ExpressionUUID->"ccb5b396-0022-4f74-aca8-5fc5c25e93e3",
+ CellID->195188115],
+Cell[50068, 1254, 167, 3, 70, "Output",ExpressionUUID->"bdcf2f96-b2f6-443c-a4d1-501b41db04fd",
+ CellID->1667970708]
+}, Open  ]],
+Cell[50250, 1260, 176, 3, 70, "Text",ExpressionUUID->"40419445-2407-4383-911f-d7f165398ba7",
+ CellID->1279022700],
+Cell[CellGroupData[{
+Cell[50451, 1267, 555, 14, 70, "Input",ExpressionUUID->"888949d7-800e-41e8-ad27-2ac1a2465ab3",
+ CellID->205284413],
+Cell[51009, 1283, 2349, 54, 70, "Output",ExpressionUUID->"7645e4bb-553f-41df-9010-3bc7ac05b8be",
+ CellID->1001970958]
+}, Open  ]],
+Cell[53373, 1340, 171, 3, 70, "Text",ExpressionUUID->"53e59f95-52e8-4ac8-a26f-16c88c06d483",
+ CellID->1551240301],
+Cell[CellGroupData[{
+Cell[53569, 1347, 1105, 27, 70, "Input",ExpressionUUID->"95419231-58fe-4a06-b60d-17ecebedbdcb",
+ CellID->38370508],
+Cell[54677, 1376, 164, 3, 70, "Output",ExpressionUUID->"31227573-4187-448c-bff9-e52e8a55b9d1",
+ CellID->1451341393]
+}, Open  ]],
+Cell[54856, 1382, 208, 4, 70, "Text",ExpressionUUID->"b42fecd0-f2fa-4b57-8bd2-eecfe4f16968",
+ CellID->1695250255],
+Cell[55067, 1388, 328, 8, 70, "Input",ExpressionUUID->"ee5c872a-1d9e-43bc-a668-b05a2e20310c",
+ CellID->62967679],
+Cell[CellGroupData[{
+Cell[55420, 1400, 665, 16, 70, "Input",ExpressionUUID->"1d01ab04-f5c9-4216-9c20-29d4c9938f52",
+ CellID->2128169814],
+Cell[56088, 1418, 207, 5, 70, "Output",ExpressionUUID->"60fc9a4b-413e-429a-8ecc-59c2adc94de9",
+ CellID->2123463592]
+}, Open  ]],
+Cell[56310, 1426, 330, 8, 70, "Input",ExpressionUUID->"54437b02-0890-4e13-9c47-69aa98529d73",
+ CellID->2135916402]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[56677, 1439, 113, 1, 70, "Subsection",ExpressionUUID->"c2cb5ecd-9009-4546-8cc9-e8be4337e029",
+ CellID->1595695690],
+Cell[56793, 1442, 344, 6, 70, "Text",ExpressionUUID->"3204a598-6e5e-4ffd-a7af-92197bba15f6",
+ CellID->490137004],
+Cell[CellGroupData[{
+Cell[57162, 1452, 639, 15, 70, "Input",ExpressionUUID->"1a9276de-a1a7-4d54-95c9-8fa0f2add93b",
+ CellID->796288884],
+Cell[57804, 1469, 4390, 99, 70, "Output",ExpressionUUID->"5e4054cb-2e0f-438a-91a5-c1efe527bed7",
+ CellID->1333565689]
+}, Open  ]],
+Cell[62209, 1571, 144, 1, 70, "Text",ExpressionUUID->"74b12e01-b980-429d-909a-55fc28f68219",
+ CellID->230878448],
+Cell[CellGroupData[{
+Cell[62378, 1576, 336, 7, 70, "Input",ExpressionUUID->"02df03a9-99e0-4191-8278-e530fa65b489",
+ CellID->1855156742],
+Cell[62717, 1585, 979, 17, 70, "Message",ExpressionUUID->"b310771d-de4c-4dea-b03b-5f359c2bdcfc",
+ CellID->1367804173],
+Cell[63699, 1604, 168, 3, 70, "Output",ExpressionUUID->"ecb13c20-45f0-441d-8fe7-10c8e8adabb3",
+ CellID->2016348707]
+}, Open  ]],
+Cell[63882, 1610, 162, 3, 70, "Text",ExpressionUUID->"a230835d-2819-401b-aa95-9b765360e743",
+ CellID->269715268],
+Cell[CellGroupData[{
+Cell[64069, 1617, 386, 8, 70, "Input",ExpressionUUID->"9a6b8423-a9ef-4df7-9bf8-85a38b4747a4",
+ CellID->1620126138],
+Cell[64458, 1627, 654, 11, 70, "Message",ExpressionUUID->"8de381d2-cdae-46db-87f4-f5260706d6c5",
+ CellID->1454684824],
+Cell[65115, 1640, 168, 3, 70, "Output",ExpressionUUID->"ef56fc3a-7444-4dab-9a80-d42b0d992758",
+ CellID->1775843772]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[65344, 1650, 302, 5, 70, "Section",ExpressionUUID->"0d4d4824-53cd-40fd-aceb-30f79bf0add5",
+ CellTags->{"Source & Additional Information", "TemplateSection"},
+ CellID->142580243],
+Cell[CellGroupData[{
+Cell[65671, 1659, 1177, 28, 70, "Subsection",ExpressionUUID->"9bf0f95e-00bd-4a10-a9ae-25f468801375",
+ CellTags->{"Related Symbols", "TemplateCellGroup"},
+ CellID->313668442],
+Cell[66851, 1689, 1051, 26, 70, "Text",ExpressionUUID->"98d33e8f-9a83-466c-b9ac-4d270c5ae92e",
+ CellID->1418292330]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[67939, 1720, 122, 2, 70, "Subsection",ExpressionUUID->"505e3938-2443-44b8-a623-742bdf5aa963",
+ CellTags->"UsageExamples"],
+Cell[68064, 1724, 418, 11, 70, "Text",ExpressionUUID->"7fa8ef2b-c660-47cd-ad26-4b70f1b5c751",
+ CellTags->"UsageExamples"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+
